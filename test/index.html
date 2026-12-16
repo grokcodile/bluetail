@@ -692,6 +692,11 @@ html.plopen{overflow:hidden}
 #plc .pldl{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue,#315470)}
 #plc .pldo p{margin:2px 0 0;font-size:var(--f15,15px)}
 #plc .plup li b{color:var(--dusk,#19384F)}
+/* Dec 16 12:34 (Ethan): hand-off photos across the top, the three text parts one style, together */
+#plc .fb.plst{display:block}
+#plc .fb.plst .photos{margin:0 0 12px}
+#plc .fb.plst p{margin:0 0 8px;font-size:var(--f15,15px)}
+#plc .fb.plst p:last-child{margin-bottom:0}
 @media (max-width:600px){
 .ilist li.mli.pli2 .pstat{grid-template-columns:1fr}
 .ilist li.mli.pli2 .pstat>span{border-left:0;border-top:1px solid var(--line,#DDE5EC)}
@@ -936,12 +941,12 @@ html.plopen{overflow:hidden}
       h.appendChild(el('span','loc',[sn,lo].filter(Boolean).join(' · ')));
       var tg=sum.querySelector('.tags');
       if(tg){var t2=tg.cloneNode(true);t2.querySelectorAll('.t-trade,.t-cost,.ctier').forEach(function(x){x.remove();});
-        t2.querySelectorAll('[data-k]').forEach(function(x){x.removeAttribute('data-k');x.removeAttribute('tabindex');x.removeAttribute('role');});h.appendChild(t2);}
+        t2.querySelectorAll('[data-k]').forEach(function(x){x.removeAttribute('data-k');x.removeAttribute('tabindex');x.removeAttribute('role');});}
       box.appendChild(h);
       if(fb){var b2=fb.cloneNode(true);
         b2.querySelectorAll('button.ph').forEach(function(btn){var im=btn.querySelector('img');if(im){im.loading='eager';im.removeAttribute('loading');btn.replaceWith(im);}else btn.remove();});
         b2.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id');});b2.querySelectorAll('.cb,.cg,.t-cost').forEach(function(x){x.remove();});
-        var dop=null;b2.querySelectorAll('p').forEach(function(q){var bb=q.querySelector('b');if(bb&&bb.textContent.trim()==='What to do:'&&!dop)dop=q;});var ph=b2.querySelector('.photos'),dc=null;if(dop){dc=el('div','pldo');dc.appendChild(el('span','pldl','What to do'));dc.appendChild(el('p',null,dop.textContent.replace('What to do:','').trim()));dop.remove();}var tx2=el('div','pltx');[].slice.call(b2.children).forEach(function(n){if(n!==ph)tx2.appendChild(n);});b2.appendChild(tx2);if(dc)b2.appendChild(dc);if(ph)b2.classList.add('plgrid');
+        var ph=b2.querySelector('.photos');if(ph&&b2.firstChild!==ph)b2.insertBefore(ph,b2.firstChild);b2.classList.add('plst');
         box.appendChild(b2);}
       c.appendChild(box);
     });
