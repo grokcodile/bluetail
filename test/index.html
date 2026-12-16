@@ -767,7 +767,7 @@ html.plopen{overflow:hidden}
   // toast
   var t=document.getElementById('toast'),tt;function say(m){t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;},3500);}
   // share: copy the report link (set as share_url in the job), else show it to copy by hand
-  var SH='https://bluetail.pro/test-report/';
+  var SH='https://bluetail.pro/test/';
   [].forEach.call(document.querySelectorAll('.share-btn'),function(btn){btn.addEventListener('click',function(){
     var u=SH||location.href;
     function show(){t.textContent='';var p=document.createElement('span');p.textContent='Copy this link: ';var c=document.createElement('code');c.textContent=u;c.style.userSelect='all';t.appendChild(p);t.appendChild(c);t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;},9000);}
