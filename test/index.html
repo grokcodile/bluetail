@@ -895,7 +895,7 @@ html.plopen{overflow:hidden}
   var last=null,cur=null;
   function tx(sel){var e=document.querySelector(sel);return e?e.textContent.trim():'';}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
-  function BAR(){var b=el('div','plbar'),l=el('span','plbl'),lg=document.querySelector('.barlogo');if(lg){l.innerHTML=lg.outerHTML.replace(/btbar/g,'btsheet').replace(/ class="barlogo"/,'');}b.appendChild(l);var ct=el('span','plct'),a1=el('a',null,'919-909-4826'),a2=el('a',null,'bluetail.pro');a1.href='tel:+19199094826';a2.href='https://bluetail.pro';a2.target='_blank';a2.rel='noopener';ct.appendChild(a1);ct.appendChild(a2);b.appendChild(ct);return b;}
+  function BAR(){var b=el('div','plbar'),l=el('span','plbl'),lg=document.querySelector('.barlogo');if(lg){l.innerHTML=lg.outerHTML.replace(/btbar/g,'btsheet').replace(/ class="barlogo"/,'');}b.appendChild(l);var ct=el('span','plct'),a1=el('a',null,'919-909-4826'),a2=el('a',null,'www.bluetail.pro');a1.href='tel:+19199094826';a2.href='https://bluetail.pro';a2.target='_blank';a2.rel='noopener';ct.appendChild(a1);ct.appendChild(a2);b.appendChild(ct);return b;}
   function build(tile){
     if(tile.hasAttribute('data-src')){
       var g=document.getElementById(tile.getAttribute('data-src')),nm=tile.querySelector('.pn').textContent;
