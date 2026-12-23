@@ -1421,7 +1421,7 @@ figure.oph .ph:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .summ.sgrid .s-ex{display:none!important}
 /* his ask: summary titles a little smaller on phones */
 .fl .finding .tags{flex-wrap:wrap!important}html body .fl .finding details>summary>.tags.tgb,html body .fl .finding details:not([open])>summary>.tags.tgb,html body .fl .finding details[open]>summary>.tags.tgb{grid-row:4!important;margin:7px 0 0!important}html body .fl .finding details>summary>.tags.tgf,html body .fl .finding details:not([open])>summary>.tags.tgf,html body .fl .finding details[open]>summary>.tags.tgf{grid-row:1!important;margin:0 0 4px!important}.tags>.ftl{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:4px}
-@media screen and (max-width:600px){body:not(.pdfmode) .sec{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}}
+/* Dec 23 2:04 AM his ask: keep the panels on phones, just tighter page and box padding */@media screen and (max-width:600px){body:not(.pdfmode) .wrap{padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important}body:not(.pdfmode) .sec,body:not(.pdfmode) .card{padding:14px 10px!important;border-radius:12px!important}body:not(.pdfmode) .fl .ddr{margin:0 8px!important}}
 /* the section the finding comes from, on the opened summary card */
 .spop-body .sp-sec{margin:0 0 8px;font:700 var(--f13,13px)/1.2 'Source Sans 3',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#59768D}
 /* Dec 23 1:44 AM his ask: the slideshow card is the report's item card, opened; no "See full finding" link */
