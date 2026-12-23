@@ -1240,7 +1240,9 @@ figure.oph .ph:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .finding.kni .kni-s{display:flex;flex-direction:column;gap:2px;padding:12px 16px}
 .finding.kni .ft{font-weight:700;color:var(--ink,#1D272F)}
 .finding.kni .loc{font-size:var(--f13,13px);color:var(--muted,#59768D)}
-.fl .finding.knote details>summary>.tags,.fl .finding.kni .tags{display:flex!important;margin-top:6px}
+/* Dec 22 8:27 PM his ask: no Note or Limitation tag on folded cards, the rule labels say it */
+.fl .finding.knote details[open]>summary>.tags{display:flex!important;margin-top:6px}
+.fl .finding.kni .tags{display:none!important}
 @media print{.sec .cbar,.fl .sbar,.fbar,.finding.kni{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* Dec 22 7:52 PM (his picks): sand section page, sand subcategory bars, faint rule labels, plain facts in flowing columns, camera photo links */
 .sec{background:#F6F5F1!important;border-color:#E4E2DA!important}
