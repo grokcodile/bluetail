@@ -1091,11 +1091,25 @@ html body:not(.pdfmode) .il.row .rb .ni li{border-left:1px solid var(--line,#DDE
 .sec>.il.row.ab>summary .dtl{display:block;margin:2px 0 0;font-weight:400;font-size:var(--f15,15px);color:var(--muted)}
 .sec>.il.row.ab+.flh{margin-top:20px}
 </style><div class="spop" id="spop" hidden role="dialog" aria-modal="true" aria-labelledby="spop-t"><div class="spop-in">
-<div class="spop-hd" id="spop-hd"><span class="spop-ic" id="spop-ic" aria-hidden="true"></span><span class="spop-hx"><span class="spop-set" id="spop-set"></span><span class="spop-n" id="spop-n"></span></span><button type="button" class="spop-x" id="spop-x">Close</button></div>
-<div class="spop-seg" id="spop-seg" role="tablist" aria-label="Findings in this set"></div>
+<div class="spop-hd" id="spop-hd"><span class="spop-ic" id="spop-ic" aria-hidden="true"></span><span class="spop-hx"><span class="spop-set" id="spop-set"></span><span class="spop-n" id="spop-n"></span></span></div>
+<div class="spop-segw"><button type="button" class="spop-pv" id="spop-pv" aria-label="Previous finding"><span class="ar" aria-hidden="true">&#8249;</span></button><div class="spop-seg" id="spop-seg" role="tablist" aria-label="Summary findings"></div><button type="button" class="spop-nx" id="spop-nx" aria-label="Next finding"><span class="ar" aria-hidden="true">&#8250;</span></button></div>
 <div class="spop-body" id="spop-b"></div>
-<div class="spop-nav"><button type="button" class="spop-pv" id="spop-pv"><span class="ar" aria-hidden="true">&#8249;</span><span class="splb">Previous</span></button><a class="spop-go" id="spop-go" href="#">See full finding</a><button type="button" class="spop-nx" id="spop-nx"><span class="splb">Next</span><span class="ar" aria-hidden="true">&#8250;</span></button></div>
+<div class="spop-nav"><button type="button" class="spop-x" id="spop-x">Close</button><a class="spop-go" id="spop-go" href="#" hidden>See full finding</a></div>
 </div></div><style>
+/* Dec 23 2:10 AM his asks: one slideshow through every summary item; Previous/Next sit by the dots at the top; Close at the bottom like the photo viewer */
+.spop-segw{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#F5F8FA;border-bottom:1px solid var(--line)}
+.spop-segw .spop-seg{flex:1 1 auto;padding:0!important;background:none!important;border:0!important;display:flex;gap:3px;align-items:center}
+.spop-seg button.g2{margin-left:8px}
+.spop-seg button.tf[aria-selected="true"]{background:#19384F!important}
+.spop-seg button.to[aria-selected="true"]{background:#315470!important}
+.spop-segw .spop-pv,.spop-segw .spop-nx{all:unset;cursor:pointer;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue,#315470)}
+.spop-segw .spop-pv .ar,.spop-segw .spop-nx .ar{font-size:24px;line-height:1;margin-top:-3px}
+.spop-segw .spop-pv[disabled],.spop-segw .spop-nx[disabled]{opacity:.3;cursor:default}
+.spop-segw .spop-pv:focus-visible,.spop-segw .spop-nx:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.spop-nav{display:flex!important;justify-content:center!important;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))!important}
+.spop-nav .spop-x{all:unset;cursor:pointer;font:600 var(--f15,15px)/1 'Source Sans 3',sans-serif;color:#fff;background:#315470;padding:12px 34px;border-radius:999px}
+.spop-nav .spop-x:focus-visible{outline:2px solid #315470;outline-offset:3px}
+
 /* Dec 19 (his asks): summary tiles and full-screen view */
 .sfh.sfh-l{cursor:default}
 .sfg ul.summ.sgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-auto-rows:1fr;gap:10px;margin-top:10px}
@@ -1156,26 +1170,27 @@ var $=function(id){return document.getElementById(id)};
 var body=$('spop-b'),hd=$('spop-hd'),ic=$('spop-ic'),setn=$('spop-set'),num=$('spop-n'),seg=$('spop-seg'),pv=$('spop-pv'),nx=$('spop-nx'),go=$('spop-go'),x=$('spop-x');
 var sets=[].map.call(document.querySelectorAll('#summary-body .sfg'),function(g){var h=g.querySelector('.sfh'),nm=h?(h.querySelector('span')||h).textContent.trim():'';
  return {g:g,tf:g.classList.contains('sfg-tf'),name:nm,svg:h&&h.querySelector('svg'),tiles:[].slice.call(g.querySelectorAll('.stl'))};});
+var A=[];sets.forEach(function(s){s.tiles.forEach(function(t,k){A.push({t:t,s:s,k:k})})});
 var S=null,cur=-1,last=null;
-function show(i){cur=i;var t=S.tiles[i],fid=t.getAttribute('data-fid'),art=document.getElementById(fid);body.innerHTML='';
+function show(i){cur=i;var e0=A[i],t=e0.t,s=e0.s;S=s;var fid=t.getAttribute('data-fid'),art=document.getElementById(fid);body.innerHTML='';
+ hd.classList.toggle('tf',s.tf);setn.textContent=s.name;ic.innerHTML='';if(s.svg)ic.appendChild(s.svg.cloneNode(true));
  if(art){var tc=t.querySelector('.t-cat');if(tc){var se=document.createElement('div');se.className='sp-sec';se.textContent=tc.textContent.split(': ').join(' › ');body.appendChild(se);}
   /* Dec 23 1:44 AM his ask: the slideshow shows the same card as the report, opened */
   var w=document.createElement('div');w.className='fl spfl';var c=art.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});
   var d=c.querySelector('details');if(d){d.open=true;var s2=d.querySelector('summary');if(s2){s2.addEventListener('click',function(e){e.preventDefault()});s2.setAttribute('tabindex','-1');var ft=s2.querySelector('.ft');if(ft)ft.id='spop-t';}
    var fb=d.querySelector('.fb');if(fb){fb.style.height='';fb.style.overflow='';fb.style.opacity='';fb.style.transform='';}}
   w.appendChild(c);body.appendChild(w);}
- num.textContent=(i+1)+' of '+S.tiles.length;pv.disabled=i===0;nx.disabled=i===S.tiles.length-1;
- pv.setAttribute('aria-label','Previous '+S.name+' finding');nx.setAttribute('aria-label','Next '+S.name+' finding');
+ num.textContent=(e0.k+1)+' of '+s.tiles.length;pv.disabled=i===0;nx.disabled=i===A.length-1;
  [].forEach.call(seg.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
  go.setAttribute('href','#'+fid);body.scrollTop=0;}
-function open(s,i){S=s;last=s.tiles[i];hd.classList.toggle('tf',s.tf);setn.textContent=s.name;ic.innerHTML='';if(s.svg)ic.appendChild(s.svg.cloneNode(true));
- seg.innerHTML='';s.tiles.forEach(function(t,j){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',(j+1)+': '+(t.querySelector('.s-t')||t).textContent.trim());b.addEventListener('click',function(){show(j)});seg.appendChild(b);});
- show(i);pop.hidden=false;document.body.classList.add('spop-on');x.focus();}
+function open(s,k){var i=0;A.forEach(function(e,j){if(e.s===s&&e.k===k)i=j});last=A[i].t;
+ seg.innerHTML='';A.forEach(function(e,j){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.className=(e.s.tf?'tf':'to')+(j>0&&A[j-1].s!==e.s?' g2':'');b.setAttribute('aria-label',e.s.name+' '+(e.k+1)+': '+(e.t.querySelector('.s-t')||e.t).textContent.trim());b.addEventListener('click',function(){show(j)});seg.appendChild(b);});
+ show(i);pop.hidden=false;document.body.classList.add('spop-on');nx.focus();}
 function close(){pop.hidden=true;document.body.classList.remove('spop-on');if(last)last.focus({preventScroll:true});}
 sets.forEach(function(s){s.tiles.forEach(function(t,i){t.addEventListener('click',function(){open(s,i)})})});
 x.addEventListener('click',close);
 pv.addEventListener('click',function(){if(cur>0)show(cur-1)});
-nx.addEventListener('click',function(){if(cur<S.tiles.length-1)show(cur+1)});
+nx.addEventListener('click',function(){if(cur<A.length-1)show(cur+1)});
 pop.addEventListener('click',function(e){if(e.target===pop)close()});
 /* Dec 23 1:39 AM his ask: swipe left or right on phones to go to the next or previous finding */
 var sx=null,sy=0,st=0;
@@ -1183,11 +1198,11 @@ body.addEventListener('touchstart',function(e){if(e.touches.length!==1){sx=null;
 body.addEventListener('touchend',function(e){if(sx===null)return;var lb=document.getElementById('lb');if(lb&&!lb.hidden){sx=null;return}
  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-st>800)return;
- if(dx<0&&cur<S.tiles.length-1)show(cur+1);else if(dx>0&&cur>0)show(cur-1);},{passive:true});
+ if(dx<0&&cur<A.length-1)show(cur+1);else if(dx>0&&cur>0)show(cur-1);},{passive:true});
 go.addEventListener('click',function(e){e.preventDefault();var id=go.getAttribute('href').slice(1),art=document.getElementById(id);last=null;close();
  if(art){var d=art.querySelector('details');if(d)d.open=true;setTimeout(function(){art.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'','#'+id)}catch(_){}},30);}});
 document.addEventListener('keydown',function(e){if(pop.hidden)return;var lb=document.getElementById('lb');if(lb&&!lb.hidden)return;
- if(e.key==='Escape'){e.preventDefault();close();}else if(e.key==='ArrowRight'&&cur<S.tiles.length-1){show(cur+1);}else if(e.key==='ArrowLeft'&&cur>0){show(cur-1);}
+ if(e.key==='Escape'){e.preventDefault();close();}else if(e.key==='ArrowRight'&&cur<A.length-1){show(cur+1);}else if(e.key==='ArrowLeft'&&cur>0){show(cur-1);}
  else if(e.key==='Tab'&&!pop.contains(document.activeElement)){e.preventDefault();x.focus();}});
 })();</script><style>
 /* Dec 19 11:43 AM: photos on their own lines in the Inspection Notes */
