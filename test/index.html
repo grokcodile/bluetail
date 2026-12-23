@@ -1361,9 +1361,7 @@ figure.oph .ph:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .fl .snf .snfk svg circle{fill:#315470!important;stroke:#315470!important}
 .fl .snf .snfk svg path{stroke:#fff!important}
 /* Dec 23 12:56 AM his asks: item cards in two columns on desktop (an opened card spans both); summary tiles: 4 across, no glow, Eft outline for Safety, larger titles */
-@media (min-width:900px){.fl .itg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
-.fl .itg>*{margin-top:0!important;margin-bottom:0!important;min-width:0}
-.fl .itg>.snf,.fl .itg>.finding:has(details[open]){grid-column:1/-1}}
+/* Dec 23 12:59 AM his word: back to one column (two-column test removed) */
 .sfg ul.summ.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media (min-width:700px){.sfg ul.summ.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .sfg .summ.sgrid li.stile,.sfg .summ.sgrid li.stile:hover,.sfg .summ.sgrid li.stile.st-safe,.sfg .summ.sgrid li.stile.st-safe:hover{box-shadow:none!important}
