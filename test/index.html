@@ -1447,5 +1447,17 @@ figure.oph .ph:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .summ.sgrid .stl .s-sf{display:flex;padding:8px 10px 0}
 .summ.sgrid .stl .s-sf .tag{display:inline-flex!important;align-items:center;height:18px;padding:0 6px!important;font-size:10.5px!important;font-weight:700!important;gap:4px!important;box-sizing:border-box;pointer-events:none}
 .summ.sgrid .stl .s-sf+.s-t{padding-top:5px!important}
+/* Dec 23 2:17-2:21 AM his asks: slideshow body keeps the item card layout but drops the card box (no colored edge, border or card padding); Close sits in a Blue bar at the bottom, slimmer on phones */
+html body .spop-body .spfl .finding,html body .spop-body .spfl .finding.knote,html body .spop-body .spfl .finding.kni{border:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;margin:0!important;padding:0!important}
+html body .spop-body .spfl .finding details,html body .spop-body .spfl .finding details[open]{border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+html body .spop-body .spfl .finding details>summary,html body .spop-body .spfl .finding details[open]>summary{padding:0 0 14px!important;background:transparent!important;border-radius:0!important;border-bottom:1px solid var(--line,#DDE5EC)!important}
+html body .spop-body .spfl .finding .fb{padding-left:0!important;padding-right:0!important;padding-top:14px!important}
+html body .spop .spop-nav{display:block!important;padding:0!important;background:#315470!important;border-top:0!important}
+html body .spop .spop-nav .spop-x{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;font:600 var(--f17,17px)/1 'Source Sans 3',sans-serif;color:#fff;background:transparent;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:0}
+html body .spop .spop-nav .spop-x:hover{background:#19384F}
+html body .spop .spop-nav .spop-x:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+html body .spop .spop-nav .spop-go{display:none!important}
+@media (max-width:600px){html body .spop .spop-nav .spop-x{font-size:15px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}}
+
 .summ.sgrid .stl .s-tg .tag.t-cat{background:#DDE5EC!important;border-color:#B2C6D1!important;color:#19384F!important;flex-basis:auto}
 </style></body></html>
