@@ -1158,9 +1158,12 @@ var sets=[].map.call(document.querySelectorAll('#summary-body .sfg'),function(g)
  return {g:g,tf:g.classList.contains('sfg-tf'),name:nm,svg:h&&h.querySelector('svg'),tiles:[].slice.call(g.querySelectorAll('.stl'))};});
 var S=null,cur=-1,last=null;
 function show(i){cur=i;var t=S.tiles[i],fid=t.getAttribute('data-fid'),art=document.getElementById(fid);body.innerHTML='';
- if(art){var sm=art.querySelector('summary'),h=document.createElement('div');h.className='sph';var tc=t.querySelector('.t-cat');if(tc){var se=document.createElement('div');se.className='sp-sec';var pp=tc.textContent.split(': ');se.textContent=pp.join(' › ');h.appendChild(se);}
-  ['.ft','.loc','.tags'].forEach(function(q){var e=sm.querySelector(q);if(e){var c=e.cloneNode(true);if(q==='.ft'){c.id='spop-t';var fi=c.querySelector('.fqi');if(fi)fi.remove();}h.appendChild(c);}});
-  body.appendChild(h);var fb=art.querySelector('.fb');if(fb){var c=fb.cloneNode(true);c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});body.appendChild(c);}}
+ if(art){var tc=t.querySelector('.t-cat');if(tc){var se=document.createElement('div');se.className='sp-sec';se.textContent=tc.textContent.split(': ').join(' › ');body.appendChild(se);}
+  /* Dec 23 1:44 AM his ask: the slideshow shows the same card as the report, opened */
+  var w=document.createElement('div');w.className='fl spfl';var c=art.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});
+  var d=c.querySelector('details');if(d){d.open=true;var s2=d.querySelector('summary');if(s2){s2.addEventListener('click',function(e){e.preventDefault()});s2.setAttribute('tabindex','-1');var ft=s2.querySelector('.ft');if(ft)ft.id='spop-t';}
+   var fb=d.querySelector('.fb');if(fb){fb.style.height='';fb.style.overflow='';fb.style.opacity='';fb.style.transform='';}}
+  w.appendChild(c);body.appendChild(w);}
  num.textContent=(i+1)+' of '+S.tiles.length;pv.disabled=i===0;nx.disabled=i===S.tiles.length-1;
  pv.setAttribute('aria-label','Previous '+S.name+' finding');nx.setAttribute('aria-label','Next '+S.name+' finding');
  [].forEach.call(seg.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
@@ -1419,7 +1422,11 @@ figure.oph .ph:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 /* his ask: summary titles a little smaller on phones */
 @media (max-width:600px){.summ.sgrid .stl .s-t{font-size:15px!important}}
 /* the section the finding comes from, on the opened summary card */
-.spop-body .sph .sp-sec{order:-1;font:700 var(--f13,13px)/1.2 'Source Sans 3',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#59768D}
-.spop-body .sph .sp-sec b{font-weight:700;color:#315470}
+.spop-body .sp-sec{margin:0 0 8px;font:700 var(--f13,13px)/1.2 'Source Sans 3',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#59768D}
+/* Dec 23 1:44 AM his ask: the slideshow card is the report's item card, opened; no "See full finding" link */
+.spop-body .spfl .finding{margin:0!important}
+.spop-body .spfl .finding details>summary{cursor:default!important}
+.spop-body .spfl .finding details>summary::after{display:none!important}
+.spop-go{visibility:hidden!important}
 .summ.sgrid .stl .s-tg .tag.t-cat{background:#DDE5EC!important;border-color:#B2C6D1!important;color:#19384F!important;flex-basis:auto}
 </style></body></html>
