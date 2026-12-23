@@ -1309,12 +1309,11 @@ figure.oph .ph:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .phv:hover{color:#19384F}.phv:focus-visible{outline:2px solid #315470;outline-offset:2px}
 /* Dec 22 11:24 PM his asks: tag row at the top of every card (trade tag only when open); outlined Scope block at the top of Details */
 .fl .finding details>summary>.tags,.fl .finding details:not([open])>summary>.tags{display:flex!important;grid-row:1!important;margin:0 0 3px!important}
-.fl .finding details:not([open])>summary>.tags .t-trade{display:none!important}
-.fl .finding details>summary>.flag{grid-row:2!important}
-.fl .finding details:not([open])>summary>.flag~.ft{grid-row:2!important}
-.fl .finding details:not([open])>summary>.flag~.loc{grid-row:3!important}
-.fl .finding details[open]>summary>.flag~.ft{grid-row:3!important}
-.fl .finding details[open]>summary>.flag~.loc{grid-row:4!important}
+/* Dec 22 11:53 PM his rule: the card top looks the same open or closed: every tag and the full flag show in both states */
+.fl .finding details>summary>.flag,.fl .finding details:not([open])>summary>.flag{display:block!important;grid-row:2!important}
+.fl .finding details>summary .fqi,.fl .finding details:not([open])>summary .fqi{display:none!important}
+.fl .finding details>summary>.flag~.ft,.fl .finding details:not([open])>summary>.flag~.ft{grid-row:3!important}
+.fl .finding details>summary>.flag~.loc,.fl .finding details:not([open])>summary>.flag~.loc{grid-row:4!important;padding-left:0!important}
 .fl .finding.kni .kni-s>.tags{display:flex!important;order:-1;margin:0 0 3px}
 .fl .scp.scpo{border:1px solid #C9D6DF;border-radius:8px;padding:10px 14px;margin:8px 0 10px}
 /* Dec 22 11:43 PM his ask: Note and Limitation cards look and work like the other cards: white, colored edge, same spacing */
