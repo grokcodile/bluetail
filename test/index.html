@@ -1180,7 +1180,11 @@ html.vp-on .spop .spop-card{z-index:6!important}
 html.vp-on .spop .spop-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:30!important}
 html.vp-on .spop .spop-nav::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:48px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.9));opacity:0;transition:opacity .2s;pointer-events:none}
 html.vp-on.vp-more .spop .spop-nav::before{opacity:1}
-html.vp-on .spop .spop-hint{position:fixed!important;z-index:40!important}
+html.vp-on .spop .spop-hint{position:fixed!important;z-index:40!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+/* Dec 23 12:42 PM his asks: bottom bar stays solid under the how-to card, and matches the card's flag color like the top bar */
+html.vp-on{background:#315470!important}
+html.vp-on.vp-tf{background:#19384F!important}
+html body .spop.tf .spop-nav{background:#19384F!important}
 </style><script>(function(){
 [].forEach.call(document.querySelectorAll('.s-im img[data-from]'),function(im){var a=document.getElementById(im.getAttribute('data-from')),src=a&&a.querySelector('.fb img');if(src)im.src=src.currentSrc||src.src;});
 var pop=document.getElementById('spop');if(!pop)return;
@@ -1199,7 +1203,7 @@ function sSet(v){if(PM)wTo(v);else body.scrollTop=v}
 function hdVar(){if(PM)HE.style.setProperty('--vp-hd',hd.offsetHeight+'px')}
 function pmOn(){PM=true;PY=window.pageYOffset||HE.scrollTop||0;HID=[];var n=pop;while(n&&n!==document.body){var par=n.parentNode;[].forEach.call(par.children,function(c){if(c===n||c.id==='lb'||/^(SCRIPT|STYLE|TEMPLATE|LINK|META)$/.test(c.tagName)||c.classList.contains('vp-hide'))return;c.classList.add('vp-hide');HID.push(c)});n=par}
  HE.classList.add('vp-on');hdVar()}
-function pmOff(){if(!PM)return;PM=false;HID.forEach(function(c){c.classList.remove('vp-hide')});HID=[];HE.classList.remove('vp-on','vp-more');HE.style.removeProperty('--vp-hd');wTo(PY)}
+function pmOff(){if(!PM)return;PM=false;HID.forEach(function(c){c.classList.remove('vp-hide')});HID=[];HE.classList.remove('vp-on','vp-more','vp-tf');HE.style.removeProperty('--vp-hd');wTo(PY)}
 
 function fadeChk(){if(PM){body.classList.remove('more');HE.classList.toggle('vp-more',HE.scrollHeight-sTop()-window.innerHeight>6);return}body.classList.toggle('more',body.scrollHeight-body.scrollTop-body.clientHeight>6)}
 body.addEventListener('scroll',fadeChk,{passive:true});window.addEventListener('resize',function(){hdVar();fadeChk()});window.addEventListener('scroll',function(){if(PM)fadeChk()},{passive:true});
@@ -1224,7 +1228,7 @@ function fill(el,i){var t=A[i].t,fid=t.getAttribute('data-fid'),art=document.get
    var fb=d.querySelector('.fb');if(fb){fb.style.height='';fb.style.overflow='';fb.style.opacity='';fb.style.transform='';}}
   w.appendChild(c);el.appendChild(w);}}
 function show(i){cur=i;var e0=A[i],t=e0.t,s=e0.s;S=s;var fid=t.getAttribute('data-fid');
- hd.classList.toggle('tf',s.tf);var tc=t.querySelector('.t-cat');setn.textContent=tc?tc.textContent.split(': ').join(' › '):s.name;/* Dec 23 12:00 PM his ask: section and subsection as the header title */ic.innerHTML='';if(s.svg)ic.appendChild(s.svg.cloneNode(true));
+ hd.classList.toggle('tf',s.tf);pop.classList.toggle('tf',s.tf);HE.classList.toggle('vp-tf',s.tf);/* Dec 23 12:42 PM his ask: bottom bar takes the card's flag color too */var tc=t.querySelector('.t-cat');setn.textContent=tc?tc.textContent.split(': ').join(' › '):s.name;/* Dec 23 12:00 PM his ask: section and subsection as the header title */ic.innerHTML='';if(s.svg)ic.appendChild(s.svg.cloneNode(true));
  fill(body,i);
  num.textContent=s.name+' · '+(e0.k+1)+' of '+s.tiles.length;pv.disabled=i===0;nx.disabled=i===A.length-1;
  [].forEach.call(seg.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
