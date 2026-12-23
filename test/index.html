@@ -1381,7 +1381,11 @@ figure.oph .ph:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .fl .ddr .eqk{border-color:#9DB5C3!important}
 .fl .ddr .eqk .fk{color:#59768D!important}
 /* Dec 23 1:07 AM his ask: long summary tile titles end in an ellipsis */
-.summ.sgrid .stl .s-t{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;flex:0 0 auto!important;margin-bottom:auto}
+.summ.sgrid .stl .s-t{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;flex:0 0 auto!important;box-sizing:content-box!important;max-height:2.5em;padding:8px 10px 0!important;margin:0 0 6px!important}
+.summ.sgrid .stl .s-tg{margin-top:auto!important}
+.summ.sgrid .s-im{position:relative;height:auto!important;min-height:0!important;overflow:hidden}
+.summ.sgrid .s-im img{position:absolute;inset:0}
+.spop-body .sph .tags{justify-content:flex-start!important}
 /* Dec 23 1:18 AM his asks: flag tags solid with an icon; 1:21 AM: all tags a lot smaller */
 .tags>.tag,.tags>.ctier{height:19px!important;padding:0 7px!important;font-size:11px!important;font-weight:700!important;gap:4px!important}
 .tags>.tag[class*="t-k-"]::before{width:7px!important;height:7px!important}
