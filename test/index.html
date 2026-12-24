@@ -284,6 +284,41 @@ html body section.ctc.ctc-only{background:none!important;border:0!important;box-
 .tyend .tys{font-size:26px!important;line-height:1.2!important;margin:12px auto 0!important;max-width:620px;text-wrap:balance}
 @media (max-width:600px){.tyend{margin-top:36px}.tyend .ty-hero{max-width:170px}.tyend .tys{font-size:23px!important}}
 @media print{.tyend{display:none!important}}
+</style><style>
+/* Desktop: Printables and Contact sit in white section panels again */
+@media screen and (min-width:601px){
+html body:not(.pdfmode) #printables-body{background:#fff!important;border:1px solid #B2C6D1!important;border-radius:14px!important;padding:6px 24px 24px!important;margin-top:14px!important}
+html body:not(.pdfmode) section.ctc.ctc-only{background:#fff!important;border:1px solid #B2C6D1!important;border-radius:14px!important;padding:30px 24px!important;margin-top:14px!important}
+}
+/* Look A: light category headings */
+html.look-a .sec.cf .cfw,html.look-b .sec.cf .cfw{background:none!important;border-radius:0!important;overflow:visible!important}
+html.look-a .sec.cf .cbar.cft,html.look-b .sec.cf .cbar.cft{background:none!important;border-top:2px solid #315470!important;border-radius:0!important;padding:16px 0 4px!important;box-shadow:none!important}
+html.look-a .sec.cf .cbar.cft:hover,html.look-b .sec.cf .cbar.cft:hover{background:none!important}
+html.look-a .sec.cf .sico,html.look-b .sec.cf .sico{display:none!important}
+html.look-a .sec.cf .cfbtn,html.look-b .sec.cf .cfbtn{color:#19384F!important}
+html.look-a .sec.cf h2.sech,html.look-b .sec.cf h2.sech{font:600 28px/1.2 'Source Serif 4',Georgia,serif!important;color:#19384F!important;margin:0!important}
+html.look-a .sec.cf .cfbtn span,html.look-b .sec.cf .cfbtn span{font:inherit;color:inherit}
+html.look-a .sec.cf .cchev{background:#DDE5EC!important;color:#19384F!important}
+html.look-a .sec.cf .cchev svg *{stroke:#19384F!important}
+html.look-a .sec.cf .cdesc,html.look-b .sec.cf .cdesc{color:#59768D!important;margin:4px 0 0!important;font-size:15px!important}
+html.look-a .sec.cf .cband{padding:8px 0 14px!important}
+html.look-a .sec.cf .cfb,html.look-b .sec.cf .cfb{background:none!important;margin:0!important;padding:6px 0 18px!important}
+html.look-a .fl .sbar,html.look-b .fl .sbar{background:none!important;border-radius:0!important;border-bottom:1px solid #CFDAE3!important;padding:18px 0 6px!important;margin-top:10px!important}
+html.look-a .fl .sbar .sbt,html.look-b .fl .sbar .sbt{color:#315470!important}
+html.look-a .sec.cf+.sec.cf{margin-top:30px!important}
+/* Look B: tabs */
+html.look-b .sec.cf .cband,html.look-b .sec.cf .cchev,html.look-b .cfx{display:none!important}
+html.look-b .sec.cf .cbar.cft{cursor:default!important;border-top:0!important;padding-top:8px!important}
+.ctabs{display:none}
+html.look-b .ctabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:96px;z-index:5;background:#F7F9FB;padding:10px 0;margin:6px 0 4px;border-bottom:2px solid #315470}
+.ctabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font:600 15px/1.2 'Source Sans 3',sans-serif;color:#315470;background:#fff;border:1px solid #B2C6D1}
+.ctabs button.on{background:#315470;color:#fff;border-color:#315470}
+.ctabs button:focus-visible{outline:3px solid #2D9CFF;outline-offset:2px}
+.subchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
+.subchips a{padding:4px 11px;border-radius:999px;background:#DDE5EC;color:#19384F;font:600 13px/1.3 'Source Sans 3',sans-serif;text-decoration:none}
+.subchips a:hover{background:#B2C6D1}
+@media (max-width:600px){html.look-b .ctabs{top:96px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.ctabs button{flex:none;padding:7px 12px;font-size:14px}}
+@media print{.ctabs,.subchips{display:none!important}}
 </style></head><body>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
 <title>1829 Tarbert Dr inspection</title><meta name="claude:search" content="A home inspection report for a one-story ranch house, laid out as a long scrolling page with photos. Each finding is tagged by what it is, what kind of work it needs and a rough cost, with a summary page, printables with hand-off sheets by trade, a maintenance list and a PDF download. Similar to a home inspector report or property condition report.">
@@ -1835,4 +1870,13 @@ mn.addEventListener('click',function(e){var b=e.target.closest('.ctg');
 },true);
 })();</script><script>(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ddt');if(!b)return;e.preventDefault();var d=b.closest('.ddb'),t=b.getAttribute('data-t');
 [].forEach.call(d.querySelectorAll('.ddt'),function(x){var o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-selected',o?'true':'false')});
-[].forEach.call(d.querySelectorAll(':scope>.ddtp'),function(p){p.classList.toggle('on',p.getAttribute('data-t')===t)})});})();</script></body></html>
+[].forEach.call(d.querySelectorAll(':scope>.ddtp'),function(p){p.classList.toggle('on',p.getAttribute('data-t')===t)})});})();</script><script>(function(){var m=location.search.match(/[?&]look=([ab])/);if(!m)return;var L=m[1];document.documentElement.classList.add('look-'+L);if(L!=='b')return;
+function go(){var secs=[].slice.call(document.querySelectorAll('section.sec.cf'));if(!secs.length)return;var nav=document.createElement('nav');nav.className='ctabs';nav.setAttribute('aria-label','Inspection categories');
+secs.forEach(function(sec,i){var b=document.createElement('button');b.type='button';b.textContent=sec.getAttribute('data-name')||('Part '+(i+1));b.addEventListener('click',function(){show(i,true)});nav.appendChild(b);
+var bars=sec.querySelectorAll('.fl .sbar[id]');if(bars.length>1){var c=document.createElement('div');c.className='subchips';bars.forEach(function(br){var t=br.querySelector('.sbt');var a=document.createElement('a');a.href='#'+br.id;a.textContent=t?t.textContent:br.id;c.appendChild(a)});var cb=sec.querySelector('.cbar');if(cb)cb.appendChild(c)}});
+secs[0].parentNode.insertBefore(nav,secs[0]);
+function show(i,scroll){secs.forEach(function(s,j){s.style.display=j===i?'':'none'});[].forEach.call(nav.children,function(b,j){b.classList.toggle('on',j===i)});var s=secs[i];if(!s.classList.contains('open')){var b=s.querySelector('.cfbtn');if(b)b.click()}if(scroll){var y=nav.getBoundingClientRect().top+scrollY-96;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}}
+show(0,false);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;var s=t.closest('section.sec.cf');if(s){var i=secs.indexOf(s);if(i>=0&&s.style.display==='none')show(i,false)}},true);
+addEventListener('beforeprint',function(){secs.forEach(function(s){s.style.display=''})});addEventListener('afterprint',function(){var i=0;[].forEach.call(nav.children,function(b,j){if(b.classList.contains('on'))i=j});show(i,false)})}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go)})()</script></body></html>
