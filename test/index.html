@@ -311,8 +311,9 @@ html body:not(.pdfmode) header .menu#menu .toc a.here{color:#19384F!important;fo
 .hn{font-variant-numeric:tabular-nums;font-weight:400!important;letter-spacing:0}
 .sec.cf .cfbtn .hn{opacity:.55;margin-right:.1em}
 .sbar .sbt .hn{opacity:.6;font-weight:400}
-#menu .toc .hn{color:#86A5B8;font-weight:500!important;display:inline-block;min-width:2.1em;font-size:.92em}
-#menu .toc .csub .hn{min-width:2.4em}
+#menu .toc a:has(.hn){display:flex!important;align-items:baseline}
+#menu .toc .hn{color:#86A5B8;font-weight:500!important;flex:none;display:inline-block;width:2.1em;font-size:.92em}
+#menu .toc .csub .hn{width:2.4em}
 #menu .toc a.here .hn{color:#59768D}
 @media print{.sec.cf .cfbtn .hn,.sbar .sbt .hn{opacity:.6}}
 </style></head><body>
@@ -1875,7 +1876,7 @@ new MutationObserver(function(){if(mq.matches&&mn.hidden)mn.hidden=false}).obser
 /* the link for the part on screen is marked, and its category opens */
 var links=[].slice.call(mn.querySelectorAll('.toc a[href^="#"]')),map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);if(id&&!a.hasAttribute('data-sheet'))map[id]=a});
 var ids=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);var cur=null;
-function spy(){if(!mq.matches)return;var y=(parseFloat(getComputedStyle(document.body).getPropertyValue('--sbt'))||96)+24,best=null;
+function spy(){if(!mq.matches)return;var y=(parseFloat(getComputedStyle(document.body).getPropertyValue('--sbt'))||96)+Math.min(160,innerHeight*.25),best=null;
  for(var i=0;i<ids.length;i++){var r=ids[i].getBoundingClientRect();if(r.height===0&&r.width===0)continue;if(r.top<=y)best=ids[i]}
  var a=best?map[best.id]:null;if(a===cur)return;if(cur)cur.classList.remove('here');cur=a;if(!a)return;a.classList.add('here');
  var li=a.closest('.cat-has');if(li&&!li.classList.contains('open')){li.classList.add('open');var b=li.querySelector('.ctg');if(b){b.setAttribute('aria-expanded','true');b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^Show/,'Hide'))}}
