@@ -1722,7 +1722,7 @@ var COL={Repair:'#FFC83D',Evaluate:'#B56BFF',Maintain:'#2D9CFF',Monitor:'#2BD9C7
 var SMP='<span class="smp">Sample</span>';
 function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function es(s){return e(s).replace(/\u0001/g,SMP)}
-function ic(i,c){return '<svg'+(c?' class="'+c+'"':'')+' aria-hidden="true"><use href="#a-'+i+'"/></svg>'}
+function ic(i,c){return '<svg'+(c?' class="'+c+'"':'')+' aria-hidden="true"><use href="#i-'+i+'"/></svg>'}
 function money(n){return '$'+n.toLocaleString('en-US')}
 function area(n){return n.split('.').slice(0,2).join('.')}
 var IMG={};function src(p){if(!p)return '';if(IMG[p]===undefined){var el=document.querySelector('#doc img[data-pid="'+p+'"]');IMG[p]=el?el.getAttribute('src'):''}return IMG[p]}
