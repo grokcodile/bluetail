@@ -351,13 +351,12 @@ html body.deskv:not(.pdfmode) .sec.cf+.sec.cf{margin-top:22px!important}
 /* findings: words on the left, photos on the right */
 html body.deskv:not(.pdfmode) main#report article.finding .fb:has(>.photos){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,38%);column-gap:28px;align-items:start}
 html body.deskv:not(.pdfmode) main#report article.finding .fb:has(>.photos)>*{grid-column:1}
-html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos{grid-column:2!important;grid-row:1 / span 30;display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0!important;height:auto!important}
-html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n1{grid-template-columns:1fr}
-html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n3>figure:first-child{grid-column:1 / -1}
-html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure{width:auto!important;max-width:none!important;flex:none!important;margin:0!important;height:auto!important}
-html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure .ph{display:block;width:100%!important;height:auto!important}
-html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure img{width:100%!important;height:auto!important;max-height:340px;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:10px}
-html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n1>figure img{max-height:420px}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos{grid-column:2!important;grid-row:1 / span 30;display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:0!important;height:auto!important;align-content:flex-start}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure{flex:1 1 calc(50% - 5px)!important;min-width:0!important;width:auto!important;max-width:none!important;margin:0!important;height:auto!important}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n1>figure,html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n3>figure:first-child{flex-basis:100%!important}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure .ph{display:block!important;width:100%!important;height:auto!important}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:10px}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n1>figure img{aspect-ratio:auto!important;max-height:440px!important;object-fit:contain!important;background:#F2F5F8}
 }
 </style></head><body>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
