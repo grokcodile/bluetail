@@ -316,6 +316,49 @@ html body:not(.pdfmode) header .menu#menu .toc a.here{color:#19384F!important;fo
 #menu .toc .csub .hn{width:2.4em}
 #menu .toc a.here .hn{color:#59768D}
 @media print{.sec.cf .cfbtn .hn,.sbar .sbt .hn{opacity:.6}}
+</style><style>
+@media screen and (min-width:1024px){
+html body:not(.pdfmode){--sbw:272px}
+/* the top bar becomes the left bar: blue block with logo, address and buttons, then the menu */
+html body.deskv:not(.pdfmode) header.bar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:var(--sbw)!important;padding:0!important;
+ display:flex!important;flex-direction:column!important;background:#fff!important;border-right:1px solid #DDE5EC!important;z-index:30!important;box-sizing:border-box}
+html body.deskv:not(.pdfmode) header.bar>.wrap{max-width:none!important;margin:0!important;padding:20px 18px 14px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:14px!important;background:#315470;flex:none}
+html body.deskv:not(.pdfmode) header.bar .barbrand{flex:none!important;opacity:1!important;visibility:visible!important;transform:none!important}
+html body.deskv:not(.pdfmode) header.bar .barbrand svg{height:34px!important;width:auto!important}
+html body.deskv:not(.pdfmode) header.bar .acts{display:flex!important;gap:8px!important;width:100%}
+html body.deskv:not(.pdfmode) header.bar .acts>button{flex:1 1 0;justify-content:center}
+html body.deskv:not(.pdfmode) header.bar .pstrip{position:static!important;order:2;opacity:1!important;visibility:visible!important;display:block!important;padding:0!important;box-shadow:none!important;flex:none}
+html body.deskv:not(.pdfmode) header.bar .pstrip .wrap{max-width:none!important;padding:9px 18px 10px!important;flex-direction:column;align-items:flex-start;gap:2px}
+html body.deskv:not(.pdfmode) header.bar .menu#menu{order:3;position:static!important;top:auto!important;bottom:auto!important;width:auto!important;flex:1 1 auto!important;min-height:0;border-right:0!important}
+html body.deskv:not(.pdfmode) main#report{margin-left:var(--sbw)!important;padding:28px clamp(24px,3vw,48px) 48px!important;max-width:none!important}
+/* no width containers */
+html body.deskv:not(.pdfmode) main#report .wrap,html body.deskv:not(.pdfmode) main#report .cvw,html body.deskv:not(.pdfmode) main#report .cover{max-width:none!important}
+html body.deskv:not(.pdfmode) main#report .wrap{padding-left:0!important;padding-right:0!important}
+html body.deskv:not(.pdfmode) main#report .cvw{border-radius:14px}
+html body.deskv:not(.pdfmode) main#report img.cover{width:100%!important;height:clamp(300px,38vw,480px)!important;object-fit:cover!important}
+html body.deskv:not(.pdfmode) main#report [id]{scroll-margin-top:20px!important}
+/* the letter and short reading text keep a comfortable line length */
+html body.deskv:not(.pdfmode) main#report .frh>p,html body.deskv:not(.pdfmode) main#report .cdesc{max-width:80ch}
+/* categories stay open: no fold controls */
+html body.deskv:not(.pdfmode) .sec.cf .cchev,html body.deskv:not(.pdfmode) .cfx,html body.deskv:not(.pdfmode) .sec.cf .ccol{display:none!important}
+html body.deskv:not(.pdfmode) .sec.cf .cbar.cft{cursor:default!important;pointer-events:none}
+html body.deskv:not(.pdfmode) .sec.cf .cbar.cft *{pointer-events:auto}
+html body.deskv:not(.pdfmode) .sec.cf .cfbtn{cursor:default!important;pointer-events:none}
+html body.deskv:not(.pdfmode) .sec.cf.open .cband{display:none!important}
+html body.deskv:not(.pdfmode) .sec.cf+.sec.cf{margin-top:22px!important}
+}
+@media screen and (min-width:1280px){
+/* findings: words on the left, photos on the right */
+html body.deskv:not(.pdfmode) main#report article.finding .fb:has(>.photos){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,38%);column-gap:28px;align-items:start}
+html body.deskv:not(.pdfmode) main#report article.finding .fb:has(>.photos)>*{grid-column:1}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos{grid-column:2!important;grid-row:1 / span 30;display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0!important;height:auto!important}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n1{grid-template-columns:1fr}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n3>figure:first-child{grid-column:1 / -1}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure{width:auto!important;max-width:none!important;flex:none!important;margin:0!important;height:auto!important}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure .ph{display:block;width:100%!important;height:auto!important}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos>figure img{width:100%!important;height:auto!important;max-height:340px;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:10px}
+html body.deskv:not(.pdfmode) main#report article.finding .fb>.photos.n1>figure img{max-height:420px}
+}
 </style></head><body>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
 <title>1829 Tarbert Dr inspection</title><meta name="claude:search" content="A home inspection report for a one-story ranch house, laid out as a long scrolling page with photos. Each finding is tagged by what it is, what kind of work it needs and a rough cost, with a summary page, printables with hand-off sheets by trade, a maintenance list and a PDF download. Similar to a home inspector report or property condition report.">
@@ -1876,9 +1919,13 @@ new MutationObserver(function(){if(mq.matches&&mn.hidden)mn.hidden=false}).obser
 /* the link for the part on screen is marked, and its category opens */
 var links=[].slice.call(mn.querySelectorAll('.toc a[href^="#"]')),map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);if(id&&!a.hasAttribute('data-sheet'))map[id]=a});
 var ids=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);var cur=null;
-function spy(){if(!mq.matches)return;var y=(parseFloat(getComputedStyle(document.body).getPropertyValue('--sbt'))||96)+Math.min(160,innerHeight*.25),best=null;
+function spy(){if(!mq.matches)return;var y=(document.body.classList.contains('deskv')?0:(parseFloat(getComputedStyle(document.body).getPropertyValue('--sbt'))||96))+Math.min(160,innerHeight*.25),best=null;
  for(var i=0;i<ids.length;i++){var r=ids[i].getBoundingClientRect();if(r.height===0&&r.width===0)continue;if(r.top<=y)best=ids[i]}
  var a=best?map[best.id]:null;if(a===cur)return;if(cur)cur.classList.remove('here');cur=a;if(!a)return;a.classList.add('here');
  var li=a.closest('.cat-has');if(li&&!li.classList.contains('open')){li.classList.add('open');var b=li.querySelector('.ctg');if(b){b.setAttribute('aria-expanded','true');b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^Show/,'Hide'))}}
  var r=a.getBoundingClientRect(),m=mn.getBoundingClientRect();if(r.top<m.top+20||r.bottom>m.bottom-20)mn.scrollTop+=r.top-m.top-m.height/3}
-var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});setTimeout(spy,300)})()</script></body></html>
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});setTimeout(spy,300)})()</script><script>(function(){var mq=matchMedia('(min-width:1024px)');function go(){if(!mq.matches)return;document.body.classList.add('deskv');
+[].forEach.call(document.querySelectorAll('section.sec.cf:not(.open) .cfbtn'),function(b){b.click()})}
+function off(){if(!mq.matches)document.body.classList.remove('deskv')}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+mq.addEventListener&&mq.addEventListener('change',function(){mq.matches?go():off()})})()</script></body></html>
