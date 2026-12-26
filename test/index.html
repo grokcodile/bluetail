@@ -346,7 +346,12 @@ html body.deskv:not(.pdfmode) .sec.cf .cbar.cft *{pointer-events:auto}
 html body.deskv:not(.pdfmode) .sec.cf .cfbtn{cursor:default!important;pointer-events:none}
 html body.deskv:not(.pdfmode) .sec.cf.open .cband{display:none!important}
 html body.deskv:not(.pdfmode) .sec.cf+.sec.cf{margin-top:22px!important}
+/* finding, note and limitation cards always open on desktop */
+html body.deskv:not(.pdfmode) main#report article.finding summary::after{display:none!important}
+html body.deskv:not(.pdfmode) main#report article.finding summary{cursor:default!important}
+html body.deskv:not(.pdfmode) main#report .xall{display:none!important}
 }
+
 @media screen and (min-width:1280px){
 /* findings: two cards side by side, each card one column inside */
 html body.deskv:not(.pdfmode) main#report .itg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}
@@ -1919,7 +1924,8 @@ function spy(){if(!mq.matches)return;var y=(document.body.classList.contains('de
  var li=a.closest('.cat-has');if(li&&!li.classList.contains('open')){li.classList.add('open');var b=li.querySelector('.ctg');if(b){b.setAttribute('aria-expanded','true');b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^Show/,'Hide'))}}
  var r=a.getBoundingClientRect(),m=mn.getBoundingClientRect();if(r.top<m.top+20||r.bottom>m.bottom-20)mn.scrollTop+=r.top-m.top-m.height/3}
 var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});setTimeout(spy,300)})()</script><script>(function(){var mq=matchMedia('(min-width:1024px)');function go(){if(!mq.matches)return;document.body.classList.add('deskv');
-[].forEach.call(document.querySelectorAll('section.sec.cf:not(.open) .cfbtn'),function(b){b.click()})}
+[].forEach.call(document.querySelectorAll('section.sec.cf:not(.open) .cfbtn'),function(b){b.click()});[].forEach.call(document.querySelectorAll('main#report article.finding>details'),function(d){if(d._a){d._a.cancel()}d.open=true})}
+document.addEventListener('click',function(e){if(!document.body.classList.contains('deskv'))return;var sm=e.target.closest&&e.target.closest('main#report article.finding>details>summary');if(sm){e.preventDefault();e.stopImmediatePropagation()}},true);
 function off(){if(!mq.matches)document.body.classList.remove('deskv')}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
 mq.addEventListener&&mq.addEventListener('change',function(){mq.matches?go():off()})})()</script></body></html>
