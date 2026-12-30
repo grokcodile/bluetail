@@ -11,7 +11,7 @@ window.ReportTools = function (opt) {
     send: '<path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1"/>', preview: '<path d="M2.8 12C5 8 8.2 6 12 6s7 2 9.2 6c-2.2 4-5.4 6-9.2 6s-7-2-9.2-6z"/><circle cx="12" cy="12" r="2.8"/>',
     ch: '<path d="M8.5 4.5L16 12l-7.5 7.5"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', x: '<path d="M5 5l14 14M19 5L5 19"/>', plus: '<path d="M12 5v14M5 12h14"/>',
     home: '<path d="M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6"/>', sum: '<path d="M6 21V4M6 4h13l-3 4.5 3 4.500H6"/>', ins: '<path d="M15 4.500h2a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2h2"/><path d="M9 3h6v3.500H9zM8.8 13.600l2.3 2.3 4.2-4.6"/>', gal: '<path d="M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.500L20 17M15.5 9h.1"/>',
-    lists: '<path d="M4 5.200l1.3 1.300L7.8 4M4 11.700l1.3 1.3 2.5-2.500M4 18.200l1.3 1.300L7.8 17M11.5 5.500H20M11.5 12H20M11.5 18.500H20"/>', care: '<path d="M4 11l8-7 8 7M6 9.500V20h12V9.5"/><path d="M12 17.200c-1.9-1.3-3.2-2.4-3.2-3.9 0-1 .7-1.7 1.6-1.7.7 0 1.3.4 1.6 1 .3-.6.9-1 1.6-1 .9 0 1.6.7 1.6 1.7 0 1.5-1.3 2.6-3.2 3.900z"/>',
+    lists: '<path d="M4 5.200l1.3 1.300L7.8 4M4 11.700l1.3 1.3 2.5-2.500M4 18.200l1.3 1.300L7.8 17M11.5 5.500H20M11.5 12H20M11.5 18.500H20"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L20.5 20.5"/>', print: '<path d="M7 9V4h10v5M7 17H3V9h18v8h-4M7 14h10v6H7z"/>', share: '<path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/>', save: '<path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.500zM13.5 3v5.500H19M12 11.500v6M9.3 14.900l2.7 2.7 2.7-2.7"/>', ok: '<path d="M4.500 12.500l5 5L19.500 7"/>', out: '<path d="M14 4h6v6M20 4l-9.500 9.500M18 13.500V20H4V6h6.500"/>', copy: '<path d="M9 9h11v11H9zM15 9V4H4v11h5"/>', book: '<path d="M12 6.600C10 5 7 4.4 2.8 4.600v13c4.2-.2 7.2.4 9.2 2 2-1.6 5-2.2 9.2-2v-13C17 4.4 14 5 12 6.600zM12 6.600v13"/>'
   };
   /* the three drawings on the report's cards */
@@ -36,7 +36,7 @@ window.ReportTools = function (opt) {
   /* ---------- the places. The address names each one ---------- */
   var TOOLS = [
     { r: 'key-facts', k: 'care-facts', p: 'facts', n: 'Key Facts', i: K.ic.snapshot, s: 'The house in one place, for insurance quotes and service calls' },
-    { r: 'home-care', k: 'care-upkeep', p: 'upkeep', n: 'Home Care', i: P.care, s: 'Small jobs by month, season and year' },
+    { r: 'home-care', k: 'care-upkeep', p: 'upkeep', n: 'Home Care', i: K.ic.upkeep, s: 'Small jobs by month, season and year' },
     { r: 'service-life', k: 'care-aging', p: 'aging', n: 'Service Life', i: K.ic.planning, s: 'What to plan and budget for, and when' },
     { r: 'equipment-manuals', k: 'care-equipment', p: 'equipment', n: 'Equipment Manuals', i: K.ic.manuals, s: 'Model and serial numbers, labels and manuals' },
     { r: 'handoff-lists', k: 'lists', n: 'Handoff Lists', i: P.lists, s: 'Findings sorted by who to call' }];
