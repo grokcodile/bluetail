@@ -97,7 +97,7 @@ input:focus-visible+.bx{outline:3px solid #2D9CFF;outline-offset:2px}
 /* ---------- Send, Save, Print ---------- */
 .bt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 10px;border:1.5px solid var(--brand);border-radius:99px;background:#fff;color:var(--brand);font:600 17px/1 var(--sans);white-space:nowrap}.bt .i{width:21px;height:21px;stroke-width:1.9}.bt.p{background:var(--brand);color:#fff}.bt:disabled{opacity:.45;cursor:default}
 /* the small buttons right after a name. They look small, and take a tap a little around them too */
-.hl,.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}.pr{gap:8px}
+.hl,.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}.pr{flex:none;flex-wrap:nowrap;gap:8px}
 .pb{position:relative;top:-3px;height:30px;padding:0 11px;border:1px solid var(--brand-light);border-radius:99px;background:none;color:var(--brand);font:600 13px/28px var(--sans);white-space:nowrap}.pb::after{content:"";position:absolute;inset:-8px -4px}.pb .i{display:inline-block;width:16px;height:16px;margin-right:5px;vertical-align:-3px;stroke-width:1.9}.pb:disabled{opacity:.5;cursor:default}
 .band .pb{border-color:rgba(255,255,255,.5);color:#fff}@media(max-width:999px){.dh .pb{border-color:rgba(255,255,255,.5);color:#fff}}
 .det>.pr{margin:4px 2px 22px}
@@ -126,11 +126,7 @@ input:focus-visible+.bx{outline:3px solid #2D9CFF;outline-offset:2px}
 
 /* ---------- windows ---------- */
 dialog{border:0;padding:0;color:inherit}html.lock{overflow:hidden}
-.dlg{width:min(100vw,480px);max-width:none;max-height:92vh;margin:auto auto 0;border-radius:20px 20px 0 0;background:#fff;overflow:auto}.dlg::backdrop{background:rgba(20,34,44,.5)}
-.dlg h2{padding:0 60px 0 0;font:600 24px/1.2 var(--serif);color:var(--brand-dark)}.dlg .in{position:relative;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}.x{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:44px;height:44px;color:var(--brand)}.x .i{width:18px;height:18px;stroke-width:2.2}
-.att{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--sand)}.att .i{width:30px;height:30px;stroke-width:1.5;color:var(--brand)}.att b{display:block;font:600 16px/1.3 var(--sans);color:var(--brand-dark);overflow-wrap:anywhere}.att small{font-size:14px;color:var(--text-2)}
-.msg{margin-top:10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-size:16px;line-height:1.42}.dlg .b{display:flex;gap:9px;margin-top:14px}.dlg .st{margin-top:10px;font-size:15px;line-height:1.35;color:var(--text-2)}
-@media(min-width:620px){.dlg{margin:auto;border-radius:18px}.dlg .in{padding:22px 22px}}
+
 .fs{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:var(--brand-dark);color:#fff}.fs[open]{display:flex;flex-direction:column}.fs::backdrop{background:var(--brand-dark)}
 .fs .vw{flex:1;overflow:auto;padding:12px}.fs .fb{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;min-height:60px;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}
 .fs .fb button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 15px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:600 16px/1 var(--sans);white-space:nowrap}.fs .fb .i{width:19px;height:19px;stroke-width:2}.fs .fb .sp{flex:1}
@@ -171,6 +167,17 @@ dialog{border:0;padding:0;color:inherit}html.lock{overflow:hidden}
 .inl .go .ch{transform:rotate(90deg);transition:transform .18s}.inl .go[aria-expanded=true] .ch{transform:rotate(-90deg)}
 .inl li.on,.inl .hf.on{background:var(--sand)}.inl .lb{padding:0 10px 16px}.inl .own{overflow:hidden}
 .inl .who{margin:0 3px;font-size:16px;line-height:1.35;color:var(--text-2)}.inl .lb .hint{margin-top:8px}.inl .toast{bottom:36px}
+
+/* phones: the buttons are icons at the right of the name's own line, 24 in a 44 square. In the report they stand left of the row's arrow */
+@media(max-width:999.98px){
+.hl{flex-wrap:nowrap;align-items:center;gap:10px}.hl h1{flex:1;min-width:0}.hl .pr,.hl>.pb{flex:none;margin-right:-10px}.hl .pr{flex-wrap:nowrap;gap:0}
+.pb.pb{flex:none;display:flex;align-items:center;justify-content:center;top:0;width:44px;min-width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;font-size:0;line-height:0}.pb.pb::after{content:none}.pb.pb .i{width:24px;height:24px;margin:0;stroke-width:1.7}.pb.pb:active{background:var(--sand-2)}.band .pb.pb:active,.dh .pb.pb:active{background:rgba(255,255,255,.16)}
+.inl .hf,.inl li[data-l]{position:relative}
+.inl .hf .go[aria-expanded=true],.inl li[data-l]>.go[aria-expanded=true]{align-items:center;min-height:68px;padding:10px 12px 10px 13px}
+.inl .hf .go[aria-expanded=true]>*,.inl li[data-l]>.go[aria-expanded=true]>*{margin-top:0!important}.inl .hf .go[aria-expanded=true] b,.inl li[data-l]>.go[aria-expanded=true] b{padding-top:0}
+.inl .hf:not(.nb) .go[aria-expanded=true]>div{margin-right:38px}.inl li[data-l]>.go[aria-expanded=true]>div{margin-right:82px}
+.inl .hf>.pr:not([hidden]),.inl li[data-l]>.lb>.pr:first-child{position:absolute;top:12px;right:34px;z-index:1;display:flex;flex-wrap:nowrap;gap:0;margin:0;padding:0}
+}
 
 
 /* ---------- paper: the page drawings, one to a sheet ---------- */

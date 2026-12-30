@@ -3,7 +3,7 @@
    tool: which one ('key-facts'); root: its own box, a shadow root; heading: false when the report draws it; folded: true starts it as one closed row that opens in place; base: in front of lib/ and fonts/; print: what prints the pages */
 window.ReportTools = function (opt) {
   opt = opt || {}; var ROOT = opt.root || document, LAY = document.body, INS = !!opt.tool; Paper.base = opt.base || '';
-  if (INS) { LAY = document.createElement('div'); LAY.className = 'inl'; LAY.innerHTML = '<div class="cn" id="cn"></div><dialog id="send" class="dlg" aria-labelledby="sendh"></dialog><dialog id="pages" class="fs" aria-label="The printed pages"></dialog><dialog id="photo" class="fs" aria-label="Photo"></dialog><div id="toast" class="toast" role="status"></div>'; (ROOT.querySelector('.tb') || ROOT).appendChild(LAY); }
+  if (INS) { LAY = document.createElement('div'); LAY.className = 'inl'; LAY.innerHTML = '<div class="cn" id="cn"></div><dialog id="pages" class="fs" aria-label="The printed pages"></dialog><dialog id="photo" class="fs" aria-label="Photo"></dialog><div id="toast" class="toast" role="status"></div>'; (ROOT.querySelector('.tb') || ROOT).appendChild(LAY); }
   var D = window.DATA, F = D.f, L = D.l, K = D.care, R = D.rep, $ = function (s, r) { return (r || ROOT).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || ROOT).querySelectorAll(s)); };
   function E(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function I(d, c) { return '<svg class="i' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
@@ -36,7 +36,7 @@ window.ReportTools = function (opt) {
 
   /* ---------- the places. The address names each one ---------- */
   /* what the five are called together. The only place it's written */
-  var GROUP = 'Tools';
+  var GROUP = 'Toolbox';
   var TOOLS = [
     { r: 'key-facts', k: 'care-facts', p: 'facts', n: 'Key Facts', i: K.ic.snapshot, s: 'The house in one place, for insurance quotes and service calls' },
     { r: 'home-care', k: 'care-upkeep', p: 'upkeep', n: 'Home Care', i: K.ic.upkeep, s: 'Small jobs by month, season and year' },
@@ -75,10 +75,11 @@ window.ReportTools = function (opt) {
   /* the row above a title on phones: one step back, and the way to the report */
   var HOME_ = '<div class="bks rp"><a class="bk" href="../">' + I(P.ch) + 'Back to the report</a></div>', TOR = '<a class="tor" href="../">Back to the report</a>';
   function back(h, n) { return '<div class="bks"><a class="bk" href="#' + h + '">' + I(P.ch) + n + '</a>' + TOR + '</div>'; }
-  /* the small buttons right after a name: Print for a tool, Print and Send for a handoff list. Print goes straight to the browser's print window */
+  /* the small buttons right after a name: Print for a tool, Print and Send for a handoff list. Print goes straight to the browser's print window. Where there's no share panel that takes a file, Send is Download. On phones they're icons */
+  var CAN = false; try { CAN = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['a'], 'a.pdf', { type: 'application/pdf' })] })); } catch (x) {}
   function care(k) { return /^care-/.test(k); }
   function pb(a, k, t, n) { return '<button type="button" class="pb" data-a="' + a + '" data-for="' + k + '" aria-label="' + t + ' ' + E(n) + '">' + I(P[a]) + t + '</button>'; }
-  function acts(k) { var t = care(k) ? '' : /^own-/.test(k) ? 'this list' : 'the ' + trade(k).n + ' list'; return '<div class="pr">' + (care(k) ? pb('print', k, 'Print', tool('k', k).n) : pb('print', k, 'Print', t) + pb('send', k, 'Send', t)) + '</div>'; }
+  function acts(k) { var t = care(k) ? '' : /^own-/.test(k) ? 'this list' : 'the ' + trade(k).n + ' list'; return '<div class="pr">' + (care(k) ? pb('print', k, 'Print', tool('k', k).n) : pb('print', k, 'Print', t) + (CAN ? pb('send', k, 'Send', t) : pb('save', k, 'Download', t))) + '</div>'; }
   function flags(x) { return (x.f ? '<span class="fl' + (x.f === 2 ? ' imm' : '') + '" title="' + (x.f === 2 ? 'Immediate Attention' : 'Attention') + '">' + FLG + '<span>' + (x.f === 2 ? 'Immediate Attention' : 'Attention') + '</span></span>' : '') + (x.s ? '<span class="fl saf" title="Safety">' + TRI + '<span>Safety</span></span>' : ''); }
   function card(n, k) {
     var x = F[n], on = isOn(k, n), p = x.p[0], id = 'b-' + k + '-' + n.replace(/\./g, '-');
@@ -196,37 +197,44 @@ window.ReportTools = function (opt) {
     $('#prt').innerHTML = Paper.svg(o.d); document.documentElement.classList.add('prt'); document.title = n;
     addEventListener('beforeprint', function () { ok = true; var d = $('#pages'); if (d.open) d.close(); }, { once: true });
     try { window.print(); } catch (x) {}
-    setTimeout(function () { document.title = t; if (!ok) pages(k, 'This browser didn’t open its print window, so here are the pages. Save PDF gives you the same ones as a file you can print.'); }, 1500);
+    setTimeout(function () { document.title = t; if (!ok) pages(k, 'This browser didn’t open its print window, so here are the pages. Download gives you the same ones as a file you can print.'); }, 1500);
   }
   /* Phones want the print window asked for inside the tap itself. So a sheet's letters and photos are fetched when its button first shows, and again when it's touched, and nothing is left to wait for at the tap */
   function print(k) {
     if (Paper.up()) { try { var o = docs(k); if (Paper.have(o.d)) return Promise.resolve(out(k, o)); } catch (x) { fail(); return Promise.resolve(); } }
     return make(k).then(function (o) { return Paper.pics(o.d).then(function () { return out(k, o); }); }).catch(fail);
   }
-  function early(k) { Paper.load().then(function () { if (care(k) || has(k).length) return Paper.pics(docs(k).d); }).catch(function () {}); }
+  function early(k) { Paper.load().then(function () { if (care(k) || has(k).length) return Paper.pics(docs(k).d).then(function () { if (CAN && !care(k)) return ready(k); }); }).catch(function () {}); }
   var eye = 'IntersectionObserver' in window ? new IntersectionObserver(function (L) { L.forEach(function (x) { if (x.isIntersecting) { eye.unobserve(x.target); early(x.target.dataset.for); } }); }) : null;
   function watch(b) { if (eye) (b ? [b] : $$('.pb[data-a=print]')).forEach(function (q) { if (!q._w) { q._w = 1; eye.observe(q); } }); }
-  ['pointerdown', 'focusin'].forEach(function (e) { ROOT.addEventListener(e, function (x) { var b = x.target.closest && x.target.closest('.pb[data-a=print]'); if (b) early(b.dataset.for); }); });
+  ['pointerdown', 'focusin'].forEach(function (e) { ROOT.addEventListener(e, function (x) { var b = x.target.closest && x.target.closest('.pb'); if (b && !b.disabled) early(b.dataset.for); }); });
   /* Cmd+P or Ctrl+P prints the list or part that's open. The sheets stay in place until the next tap, since some phones print them late */
   function unprt() { document.documentElement.classList.remove('prt'); }
   if (!INS) addEventListener('pointerdown', unprt, true);
   if (!INS) addEventListener('keydown', function (x) { if ((x.metaKey || x.ctrlKey) && !x.altKey && !x.shiftKey && x.key.toLowerCase() === 'p') { var k = shown(); if (!k) return; x.preventDefault(); if (/^care-/.test(k) || has(k).length) print(k); } else unprt(); }, true);
   function lock(o) { if (INS) document.documentElement.style.overflow = o ? 'hidden' : ''; else document.documentElement.classList.toggle('lock', o); }
   function dlg(id, h) { var d = $(id); d.innerHTML = h; if (!d.open) d.showModal(); lock(true); return d; }
-  $$('dialog').forEach(function (d) { d.addEventListener('close', function () { lock($$('dialog').some(function (q) { return q.open; }) || !INS && !menu.hidden); if (d.id !== 'photo') d.innerHTML = ''; }); d.addEventListener('click', function (x) { if (x.target === d && d.id === 'send' || x.target.closest('[data-x]')) d.close(); }); });
-  function pages(k, say) { return make(k).then(function (o) { var d = dlg('#pages', '<p class="st">' + (say || '') + '</p><div class="vw" tabindex="0">' + Paper.svg(o.d) + '</div><div class="fb"><button type="button" data-a="save" data-for="' + k + '">' + I(P.save) + 'Save PDF</button><span class="sp"></span><button type="button" data-x="1">' + I(P.x) + 'Close</button></div>'); $('.vw', d).focus(); }).catch(fail); }
-  /* Send never sends anything by itself. It makes the PDF and the words, then hands them to the phone's own share panel */
+  $$('dialog').forEach(function (d) { d.addEventListener('close', function () { lock($$('dialog').some(function (q) { return q.open; }) || !INS && !menu.hidden); if (d.id !== 'photo') d.innerHTML = ''; }); d.addEventListener('click', function (x) { if (x.target.closest('[data-x]')) d.close(); }); });
+  function pages(k, say) { return make(k).then(function (o) { var d = dlg('#pages', '<p class="st">' + (say || '') + '</p><div class="vw" tabindex="0">' + Paper.svg(o.d) + '</div><div class="fb"><button type="button" data-a="save" data-for="' + k + '">' + I(P.save) + 'Download</button><span class="sp"></span><button type="button" data-x="1">' + I(P.x) + 'Close</button></div>'); $('.vw', d).focus(); }).catch(fail); }
+  /* Send opens the phone's own share panel with the PDF in it. Nothing goes out before the person picks who gets it. The panel only opens inside a tap, so the PDF is made ahead, when the list is open and again after a change. Made too late, one more tap opens it */
   function words(k, o) { return 'Handoff list: ' + o.n + ', ' + R.address + ', ' + R.city + '. ' + (o.c === 1 ? 'This is ' : 'These are ') + Paper.count(o.c) + ' from the home inspection on ' + R.date + ', not the full report.'; }
-  function plain(k) { var p = paperOf(k), i = 0; return p.f.map(function (n) { var x = F[n]; return ++i + '. ' + x.h + (x.m ? ' (Sample)' : '') + (p.own ? '\nTrade: ' + x.w : '') + '\nWhere: ' + x.l + '\n' + LB.map(function (l, j) { return l + ': ' + x.b[j]; }).join('\n'); }).join('\n\n'); }
-  function send(k) { return make(k).then(function (o) {
-      var W = words(k, o), pg = o.d.reduce(function (s, d) { return s + d.pages.length; }, 0), name = fname(o.n), file = null, d = dlg('#send', '<div class="in"><h2 id="sendh" tabindex="-1">Send this list</h2><button type="button" class="x" data-x="1" aria-label="Close">' + I(P.x) + '</button><div class="att">' + I(P.save) + '<div><b>' + E(name) + '</b><small>' + n_(pg, 'page') + ', with the photos</small></div></div><p class="msg">' + E(W) + '</p><div class="b"><button type="button" class="bt p" id="shr" disabled></button><button type="button" class="bt" id="cpw">' + I(P.copy) + 'Copy as text</button></div><p class="st" role="status"></p></div>'), st = $('.st', d), sh = $('#shr', d), can = !!navigator.share;
-      function say(t) { sh.innerHTML = can ? I(P.share) + 'Share' : I(P.save) + 'Save PDF'; st.textContent = t; }
-      say(can ? 'Share opens your phone’s own panel, where you pick who gets it. Nothing goes out before that.' : 'Save the PDF and attach it to an email, or copy it as text. Nothing goes out from here.');
-      $('#sendh').focus();
-      $('#cpw', d).onclick = function () { copy(W + '\n\n' + plain(k)).then(function (y) { st.textContent = y ? 'Copied. Paste it into a text or an email.' : 'It couldn’t be copied here.'; }); };
-      Paper.pdf(o.d, name).then(function (b) { try { file = new File([b], name, { type: 'application/pdf' }); } catch (x) {} sh.disabled = false; }, function () { st.textContent = 'The PDF couldn’t be made just now. Copy as text still works.'; });
-      sh.onclick = function () { if (!can) return save(k, sh); var no = function (x) { if (x && x.name === 'AbortError') return; can = false; say('The share panel can’t open here. Save the PDF and attach it to an email, or copy it as text.'); }, q = { text: W, title: o.n }; if (file && navigator.canShare && navigator.canShare({ files: [file] })) q.files = [file]; try { navigator.share(q).then(function () { d.close(); }, no); } catch (x) { no(x); } };
-    }).catch(fail); }
+  var RDY = {}, LT = {};
+  function sig(k) { var o = paperOf(k); return o.title + '|' + o.f.join(); }
+  function ready(k) {
+    var s = sig(k), r = RDY[k]; if (r && r.s === s) return r.p;
+    r = RDY[k] = { s: s }; r.p = make(k).then(function (o) { return Paper.pdf(o.d, fname(o.n)).then(function (b) { r.q = { files: [new File([b], fname(o.n), { type: 'application/pdf' })], title: o.n, text: words(k, o) }; return r; }); }); r.p.catch(function () { if (RDY[k] === r) delete RDY[k]; }); return r.p;
+  }
+  function send(k, b) {
+    var r = RDY[k]; if (r && r.q && r.s === sig(k)) return hand(k, r, b);
+    var t = setTimeout(function () { toast('Getting the PDF ready'); }, 300); b.setAttribute('aria-busy', 'true');
+    return ready(k).then(function (r) { clearTimeout(t); b.removeAttribute('aria-busy'); return hand(k, r, b); }, function () { clearTimeout(t); b.removeAttribute('aria-busy'); fail(); });
+  }
+  function hand(k, r, b) {
+    function no(x) { if (x && x.name === 'AbortError') return; if (x && x.name === 'NotAllowedError' && !r.again) { r.again = 1; return toast('The PDF is ready. Tap Send again.'); } toast('The share panel can’t open here, so the PDF is downloaded.'); return save(k, b); }
+    try { return navigator.share(r.q).then(function () { r.again = 0; }, no); } catch (x) { return Promise.resolve(no(x)); }
+  }
+  /* after a change on an open list */
+  function later(k) { if (!CAN || !k || care(k)) return; clearTimeout(LT[k]); LT[k] = setTimeout(function () { if ($('.pb[data-a=send][data-for="' + k + '"]')) early(k); }, 700); }
   function copy(t) { function old() { var a = document.createElement('textarea'), y = false; a.value = t; a.style.cssText = 'position:fixed;opacity:0'; ($('dialog[open]') || LAY).appendChild(a); a.select(); try { y = document.execCommand('copy'); } catch (x) {} a.remove(); return y; } return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).then(function () { return true; }, old) : Promise.resolve(old()); }
 
   /* ---------- photos ---------- */
@@ -245,15 +253,15 @@ window.ReportTools = function (opt) {
     if ((v = b.dataset.ph)) { v = v.split('|'); return photo(F[v[0]].p, +v[1]); }
     if (b.dataset.eq) return photo([K.equip[+b.dataset.eq].p], 0);
     if (b.dataset.cp) return copy(b.dataset.cp).then(function (y) { b.focus({ preventScroll: true }); if (!y) return toast('It couldn’t be copied here.'); mark(b, true); clearTimeout(b._t); b._t = setTimeout(function () { mark(b, false); }, 1500); });
-    if (b.dataset.q) { var on = b.getAttribute('aria-pressed') === 'true', q = QK.filter(function (z) { return z[0] === b.dataset.q; })[0][2]; ALL.forEach(function (n) { put(k, n, !on && q.indexOf(n) > -1); }); keep(); counts(); if (wide()) side(); return; }
+    if (b.dataset.q) { var on = b.getAttribute('aria-pressed') === 'true', q = QK.filter(function (z) { return z[0] === b.dataset.q; })[0][2]; ALL.forEach(function (n) { put(k, n, !on && q.indexOf(n) > -1); }); keep(); counts(); later(k); if (wide()) side(); return; }
     v = b.dataset.a; if (!v) return; var f = b.dataset.for;
     if (v === 'new') location.hash = blank();
     else if (v === 'drop') { S.own = S.own.filter(function (o) { return 'own-' + o.id !== k; }); keep(); if (!INS) location.hash = 'handoff-lists'; else { v = b.closest('li[data-l]'); if (v.parentNode.id === 'new') flip(v, false); else made(); $('#new .go').focus({ preventScroll: true }); } }
-    else if (v === 'all') { trade(k).f.forEach(function (n) { put(k, n, true); }); keep(); counts(); if (wide()) side(); }
-    else if (v === 'send') send(f); else if (v === 'save') save(f, b); else if (v === 'print') print(f);
+    else if (v === 'all') { trade(k).f.forEach(function (n) { put(k, n, true); }); keep(); counts(); later(k); if (wide()) side(); }
+    else if (v === 'send') send(f, b); else if (v === 'save') save(f, b); else if (v === 'print') print(f);
   });
-  ROOT.addEventListener('change', function (x) { var t = x.target, k = of(t); if (t.dataset.n) put(k, t.dataset.n, t.checked); else if (t.dataset.g) { var g = GR.filter(function (q) { return q.k === t.dataset.g; })[0], full = g.f.every(function (n) { return isOn(k, n); }); g.f.forEach(function (n) { put(k, n, !full); }); } else return; keep(); counts(); if (wide()) side(); });
-  ROOT.addEventListener('input', function (x) { if (!x.target.matches('.nm')) return; own(of(x.target).slice(4)).name = x.target.value; keep(); if (wide()) side(); if (INS) counts(); });
+  ROOT.addEventListener('change', function (x) { var t = x.target, k = of(t); if (t.dataset.n) put(k, t.dataset.n, t.checked); else if (t.dataset.g) { var g = GR.filter(function (q) { return q.k === t.dataset.g; })[0], full = g.f.every(function (n) { return isOn(k, n); }); g.f.forEach(function (n) { put(k, n, !full); }); } else return; keep(); counts(); later(k); if (wide()) side(); });
+  ROOT.addEventListener('input', function (x) { if (!x.target.matches('.nm')) return; own(of(x.target).slice(4)).name = x.target.value; keep(); later(of(x.target)); if (wide()) side(); if (INS) counts(); });
   ROOT.addEventListener('keydown', function (x) { if (x.key === 'Escape' && !INS && !menu.hidden && !$('dialog[open]')) { openMenu(false); mb.focus(); } });
 
   /* ---------- in the report: this tool alone, in its place on the long page. Nothing here moves the page ---------- */
