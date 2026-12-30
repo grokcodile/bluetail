@@ -1,4 +1,4 @@
-/* ---------- Tools: Key Facts, Home Care, Service Life, Owner’s Manuals and Handoff Lists, beside the report. Nothing here changes the report, and nothing is tracked. What was unchecked or picked stays for the visit (sessionStorage), and that's all ---------- */
+/* ---------- Tools: List Builder, Key Facts, Home Care, Owner Manuals and Service Life, beside the report. Nothing here changes the report, and nothing is tracked. What was unchecked or picked stays for the visit (sessionStorage), and that's all ---------- */
 /* ReportTools({}) runs the page on its own. In the report each tool is started by itself, with options, and README.md lists them:
    tool: which one ('key-facts'); root: its own box, a shadow root; heading: false when the report draws it; folded: true starts it as one closed row that opens in place; base: in front of lib/ and fonts/; print: what prints the pages */
 window.ReportTools = function (opt) {
@@ -24,7 +24,7 @@ window.ReportTools = function (opt) {
   var S = { off: {}, own: [], seq: 0 };
   try { var q = JSON.parse(sessionStorage.getItem('report-tools') || 'null'); if (q && q.off && q.own) S = q; } catch (x) {}
   function keep() { try { sessionStorage.setItem('report-tools', JSON.stringify(S)); } catch (x) {} }
-  var ALL = Object.keys(F), HOME = ALL.filter(function (n) { return F[n].w === 'Homeowner'; }), GR = L.map(function (t) { return { k: t.k, n: t.n, f: t.f }; }).concat([{ k: 'homeowner', n: 'Homeowner', f: HOME }]);
+  var ALL = Object.keys(F), HOME = ALL.filter(function (n) { return F[n].w === 'Homeowner'; }), GR = D.g.concat([{ k: 'homeowner', n: 'Homeowner', f: HOME }]);
   function trade(k) { return L.filter(function (t) { return t.k === k; })[0]; }
   function own(id) { return S.own.filter(function (o) { return o.id === +id; })[0]; }
   function isOn(k, n) { var m = /^own-(\d+)$/.exec(k); return m ? !!own(m[1]).on[n] : !(S.off[k] && S.off[k][n]); }
@@ -37,14 +37,15 @@ window.ReportTools = function (opt) {
   /* ---------- the places. The address names each one ---------- */
   /* what the five are called together. The only place it's written */
   var GROUP = 'Toolbox';
+  /* the order everywhere. In the report the Photo Gallery stands before these, and the report places it */
   var TOOLS = [
+    { r: 'handoff-lists', k: 'lists', n: 'List Builder', i: P.lists, s: 'A list for each trade is ready, and you can make your own' },
     { r: 'key-facts', k: 'care-facts', p: 'facts', n: 'Key Facts', i: K.ic.snapshot, s: 'The house in one place, for insurance quotes and service calls' },
     { r: 'home-care', k: 'care-upkeep', p: 'upkeep', n: 'Home Care', i: K.ic.upkeep, s: 'Small jobs by month, season and year' },
-    { r: 'service-life', k: 'care-aging', p: 'aging', n: 'Service Life', i: K.ic.planning, s: 'What to plan and budget for, and when' },
-    { r: 'equipment-manuals', k: 'care-equipment', p: 'equipment', n: 'Owner’s Manuals', i: K.ic.manuals, s: 'Model and serial numbers, labels and manuals' },
-    { r: 'handoff-lists', k: 'lists', n: 'Handoff Lists', i: P.lists, s: 'Findings sorted by who to call' }];
+    { r: 'equipment-manuals', k: 'care-equipment', p: 'equipment', n: 'Owner Manuals', i: K.ic.manuals, s: 'Model and serial numbers, labels and manuals' },
+    { r: 'service-life', k: 'care-aging', p: 'aging', n: 'Service Life', i: K.ic.planning, s: 'What to plan and budget for, and when' }];
   /* addresses from before the five stood side by side */
-  var OLD = { 'care-facts': 'key-facts', 'care-upkeep': 'home-care', 'care-aging': 'service-life', 'care-equipment': 'equipment-manuals', 'trade-lists': 'handoff-lists', 'owners-manuals': 'equipment-manuals' };
+  var OLD = { 'care-facts': 'key-facts', 'care-upkeep': 'home-care', 'care-aging': 'service-life', 'care-equipment': 'equipment-manuals', 'trade-lists': 'handoff-lists', 'owners-manuals': 'equipment-manuals', 'owner-manuals': 'equipment-manuals', 'list-builder': 'handoff-lists' };
   function tool(w, v) { return TOOLS.filter(function (t) { return t[w] === v; })[0] || null; }
   function ico(t) { return /^<svg/.test(t.i) ? t.i.replace('<svg', '<svg class="i"') : I(t.i); }
   /* where we are: t is the tool (null on the first screen, which lists the five), d the list that's open */
@@ -75,7 +76,7 @@ window.ReportTools = function (opt) {
   /* the row above a title on phones: one step back, and the way to the report */
   var HOME_ = '<div class="bks rp"><a class="bk" href="../">' + I(P.ch) + 'Back to the report</a></div>', TOR = '<a class="tor" href="../">Back to the report</a>';
   function back(h, n) { return '<div class="bks"><a class="bk" href="#' + h + '">' + I(P.ch) + n + '</a>' + TOR + '</div>'; }
-  /* the small buttons right after a name: Print for a tool, Print and Send for a handoff list. Print goes straight to the browser's print window. Where there's no share panel that takes a file, Send is Download. On phones they're icons */
+  /* the small buttons right after a name: Print for a tool, Print and Send for a list. Print goes straight to the browser's print window. Where there's no share panel that takes a file, Send is Download. On phones they're icons */
   var CAN = false; try { CAN = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['a'], 'a.pdf', { type: 'application/pdf' })] })); } catch (x) {}
   function care(k) { return /^care-/.test(k); }
   function pb(a, k, t, n) { return '<button type="button" class="pb" data-a="' + a + '" data-for="' + k + '" aria-label="' + t + ' ' + E(n) + '">' + I(P[a]) + t + '</button>'; }
@@ -87,7 +88,7 @@ window.ReportTools = function (opt) {
   }
   function body(n) { var x = F[n]; return (x.p.length ? '<div class="ph">' + x.p.map(function (p, i) { return '<button type="button" data-ph="' + n + '|' + i + '" style="--r:' + D.img[p[0]][1] + '" aria-label="Enlarge photo: ' + E(p[1]) + '"><img src="' + D.img[p[0]][0] + '" alt="' + E(p[1]) + '"></button>'; }).join('') + '</div>' : '') + x.b.map(function (t, i) { return '<div class="pt">' + I(ST[i]) + '<h3>' + LB[i] + '</h3><p>' + E(t) + '</p></div>'; }).join(''); }
 
-  /* ---------- Handoff Lists ---------- */
+  /* ---------- List Builder ---------- */
   function listRow(h, n, t, s, c) { return '<li><a class="go" href="#' + h + '" data-k="' + c + '"><span class="n">' + n + '</span><div><b>' + E(t) + '</b><small>' + E(s) + '</small></div>' + I(P.ch, 'ch') + '</a></li>'; }
   /* a new, empty list. One that was started and left empty is used again */
   function blank() { var o = S.own.filter(function (o) { return !Object.keys(o.on).length && !$('#made [data-l="own-' + o.id + '"]'); })[0]; if (!o) { o = { id: ++S.seq, name: '', on: {} }; S.own.push(o); keep(); } return 'own-' + o.id; }
@@ -95,17 +96,17 @@ window.ReportTools = function (opt) {
   function from(o) { return GR.filter(function (g) { return g.f.some(function (n) { return o.on[n]; }); }).map(function (g) { return g.n; }).join(', '); }
   function sideLists() {
     var my = mine();
-    return '<div class="own"><button type="button" class="go" data-a="new"><span class="n">' + I(P.plus) + '</span><div><b>Make your own list</b><small>For a realtor or a general contractor</small></div>' + I(P.ch, 'ch') + '</button></div>' + (my.length ? '<h2 class="lbl">Lists you made</h2><ul class="card">' + my.map(function (o) { return listRow('own-' + o.id, Object.keys(o.on).length, oname(o), from(o), 'own-' + o.id); }).join('') + '</ul>' : '') + '<h2 class="lbl">Ready to use, one for each trade</h2><ul class="card">' + L.map(function (t) { var n = has(t.k).length; return listRow('list-' + t.k, n, t.n, n === t.f.length ? t.d : n + ' of ' + t.f.length + ' included', t.k); }).join('') + '</ul>';
+    return '<h2 class="lbl">Your Lists</h2><div class="own"><button type="button" class="go" data-a="new"><span class="n">' + I(P.plus) + '</span><div><b>Make your own list</b><small>For a realtor or a general contractor</small></div>' + I(P.ch, 'ch') + '</button></div>' + (my.length ? '<ul class="card mde">' + my.map(function (o) { return listRow('own-' + o.id, Object.keys(o.on).length, oname(o), from(o), 'own-' + o.id); }).join('') + '</ul>' : '') + '<h2 class="lbl">Repair Lists</h2><ul class="card">' + L.map(function (t) { var n = has(t.k).length; return listRow('list-' + t.k, n, t.n, n === t.f.length ? t.d : n + ' of ' + t.f.length + ' included', t.k); }).join('') + '</ul>';
   }
   var KIND = [['Repair', 'To repair or evaluate'], ['Maintain', 'To maintain'], ['Monitor', 'To plan for']];
   function detList(k) {
     var t = trade(k), G = KIND.map(function (q) { return [q[1], t.f.filter(function (n) { var y = F[n].t; return (y === 'Evaluate' ? 'Repair' : y) === q[0]; })]; }).filter(function (q) { return q[1].length; });
-    return (INS ? acts(k) + '<p class="who">' + E(t.who) + '</p>' : '<header class="dh">' + back('handoff-lists', 'Handoff Lists') + '<div class="hl"><h1 tabindex="-1">' + E(t.n) + '</h1>' + acts(k) + '</div><p>' + E(t.who) + '</p></header>') + '<p class="hint"><span><span class="ct"></span>. ' + (t.f.length > 1 ? 'Uncheck anything you don’t want.' : 'Tap it to read it in full.') + '</span><button type="button" class="txb" data-a="all" hidden>Check all</button></p>' + G.map(function (g) { return (G.length > 1 || g[0] !== KIND[0][1] ? '<h2 class="lbl">' + g[0] + '</h2>' : '') + '<ul class="fcs">' + g[1].map(function (n) { return card(n, k); }).join('') + '</ul>'; }).join('');
+    return (INS ? acts(k) + '<p class="who">' + E(t.who) + '</p>' : '<header class="dh">' + back('handoff-lists', 'List Builder') + '<div class="hl"><h1 tabindex="-1">' + E(t.n) + '</h1>' + acts(k) + '</div><p>' + E(t.who) + '</p></header>') + '<p class="hint"><span><span class="ct"></span>. ' + (t.f.length > 1 ? 'Uncheck anything you don’t want.' : 'Tap it to read it in full.') + '</span><button type="button" class="txb" data-a="all" hidden>Check all</button></p>' + G.map(function (g) { return (G.length > 1 || g[0] !== KIND[0][1] ? '<h2 class="lbl">' + g[0] + '</h2>' : '') + '<ul class="fcs">' + g[1].map(function (n) { return card(n, k); }).join('') + '</ul>'; }).join('');
   }
   var QK = [['flag', 'Everything flagged', ALL.filter(function (n) { return F[n].f; })], ['safe', 'Safety', ALL.filter(function (n) { return F[n].s; })], ['all', 'All findings', ALL]];
   function detOwn(k) {
     var o = own(k.slice(4));
-    return (INS ? acts(k) + '<p class="who">Pick any findings from any trade.</p>' : '<header class="dh">' + back('handoff-lists', 'Handoff Lists') + '<div class="hl"><h1 tabindex="-1">Make Your Own List</h1>' + acts(k) + '</div><p>Pick any findings from any trade.</p></header>') + '<div class="fld"><label for="name-' + k + '">Name this list</label><input id="name-' + k + '" class="nm" type="text" maxlength="50" autocomplete="off" placeholder="Selected Findings" value="' + E(o.name || '') + '"></div><div class="qk" role="group" aria-label="Start with"><p>Start with</p><div>' + QK.map(function (q) { return '<button type="button" data-q="' + q[0] + '" aria-pressed="false">' + q[1] + ', ' + q[2].length + '</button>'; }).join('') + '</div></div><h2 class="lbl">Or pick by trade</h2><ul class="gr">' +
+    return (INS ? acts(k) + '<p class="who">Pick any findings from any trade.</p>' : '<header class="dh">' + back('handoff-lists', 'List Builder') + '<div class="hl"><h1 tabindex="-1">Make Your Own List</h1>' + acts(k) + '</div><p>Pick any findings from any trade.</p></header>') + '<div class="fld"><label for="name-' + k + '">Name this list</label><input id="name-' + k + '" class="nm" type="text" maxlength="50" autocomplete="off" placeholder="Selected Findings" value="' + E(o.name || '') + '"></div><div class="qk" role="group" aria-label="Start with"><p>Start with</p><div>' + QK.map(function (q) { return '<button type="button" data-q="' + q[0] + '" aria-pressed="false">' + q[1] + ', ' + q[2].length + '</button>'; }).join('') + '</div></div><h2 class="lbl">Or pick by trade</h2><ul class="gr">' +
       GR.map(function (g) { return '<li data-g="' + g.k + '"><div class="gh"><label class="ck"><input type="checkbox" data-g="' + g.k + '" aria-label="All ' + E(g.n) + ' findings"><i class="bx" aria-hidden="true"></i></label><button type="button" aria-expanded="false" aria-controls="g-' + k + '-' + g.k + '"><span>' + E(g.n) + '</span><small></small>' + I(P.ch, 'ch') + '</button></div><ul class="fcs" id="g-' + k + '-' + g.k + '" hidden>' + g.f.map(function (n) { return card(n, k); }).join('') + '</ul></li>'; }).join('') + '</ul><p class="hint"><span class="ct"></span><button type="button" class="txb" data-a="drop">Remove this list</button></p>' + acts(k);
   }
 
@@ -121,10 +122,11 @@ window.ReportTools = function (opt) {
   function num(q, w) { var v = q[w] || ''; return !/\d/.test(v) ? E(v || 'Not recorded') : E(v.slice(0, -4)) + '<span class="nw">' + E(v.slice(-4)) + '<button type="button" class="cpn" data-cp="' + E(v) + '" data-w="' + w + '" aria-label="Copy ' + w + ' number, ' + E(q.n) + '">' + I(P.copy) + '</button></span>'; }
   function link(q) { var u = q.url; return '<a href="' + E(u) + '" target="_blank" rel="noopener"><span class="bt p">Manual' + I(P.out) + '</span><span class="ua">' + E(u).replace(/([^:\/])([\/-])/g, '$1$2<wbr>') + '</span><span class="sr">, ' + (q.direct ? 'opens the maker’s manual' : 'opens the maker’s manual search') + ' in a new tab</span></a>'; }
 
-  /* ---------- in the report. In Handoff Lists a list opens under its own row, the way a finding's card does ---------- */
+  /* ---------- in the report. In List Builder a list opens under its own row, the way a finding's card does ---------- */
   function sheet(k) { return '<div data-l="' + k + '">' + BODY[k]() + '</div>'; }
   function inRow(k, n, t, s) { return '<li data-l="' + k + '"><button type="button" class="go" aria-expanded="false"><span class="n">' + n + '</span><div><b>' + E(t) + '</b><small>' + E(s) + '</small></div>' + I(P.ch, 'ch') + '</button><div class="lb" hidden></div></li>'; }
-  function inLists() { return '<p class="ld">' + cur.t.s + '.</p><ul class="own" id="new">' + inRow('new', I(P.plus), 'Make your own list', 'For a realtor or a general contractor') + '</ul><div id="made" hidden><h2 class="lbl">Lists you made</h2><ul class="card"></ul></div><h2 class="lbl">Ready to use, one for each trade</h2><ul class="card">' + L.map(function (t) { return inRow(t.k, '', t.n, t.d); }).join('') + '</ul>'; }
+  /* two groups, side by side where there's room and one under the other where there isn't */
+  function inLists() { return '<p class="ld">' + cur.t.s + '.</p><div class="tw"><div><h2 class="lbl">Your Lists</h2><ul class="own" id="new">' + inRow('new', I(P.plus), 'Make your own list', 'For a realtor or a general contractor') + '</ul><div id="made" hidden><ul class="card mde"></ul></div></div><div><h2 class="lbl">Repair Lists</h2><ul class="card">' + L.map(function (t) { return inRow(t.k, '', t.n, t.d); }).join('') + '</ul></div></div>'; }
   /* the lists people made, each on a row. The one being made has its place in the first row until that's closed */
   function made() {
     var u = $('#made ul'), now = $('#new li'); if (!u) return; now = now.dataset.l;
@@ -217,7 +219,7 @@ window.ReportTools = function (opt) {
   $$('dialog').forEach(function (d) { d.addEventListener('close', function () { lock($$('dialog').some(function (q) { return q.open; }) || !INS && !menu.hidden); if (d.id !== 'photo') d.innerHTML = ''; }); d.addEventListener('click', function (x) { if (x.target.closest('[data-x]')) d.close(); }); });
   function pages(k, say) { return make(k).then(function (o) { var d = dlg('#pages', '<p class="st">' + (say || '') + '</p><div class="vw" tabindex="0">' + Paper.svg(o.d) + '</div><div class="fb"><button type="button" data-a="save" data-for="' + k + '">' + I(P.save) + 'Download</button><span class="sp"></span><button type="button" data-x="1">' + I(P.x) + 'Close</button></div>'); $('.vw', d).focus(); }).catch(fail); }
   /* Send opens the phone's own share panel with the PDF in it. Nothing goes out before the person picks who gets it. The panel only opens inside a tap, so the PDF is made ahead, when the list is open and again after a change. Made too late, one more tap opens it */
-  function words(k, o) { return 'Handoff list: ' + o.n + ', ' + R.address + ', ' + R.city + '. ' + (o.c === 1 ? 'This is ' : 'These are ') + Paper.count(o.c) + ' from the home inspection on ' + R.date + ', not the full report.'; }
+  function words(k, o) { return (/^own-/.test(k) ? 'List of findings: ' : 'Repair list: ') + o.n + ', ' + R.address + ', ' + R.city + '. ' + (o.c === 1 ? 'This is ' : 'These are ') + Paper.count(o.c) + ' from the home inspection on ' + R.date + ', not the full report.'; }
   var RDY = {}, LT = {};
   function sig(k) { var o = paperOf(k); return o.title + '|' + o.f.join(); }
   function ready(k) {
@@ -273,7 +275,7 @@ window.ReportTools = function (opt) {
       /* the part of this tool that an address names, opened if it's a list. Null when it isn't one of this tool's */
       show: function (k) { var w = place(k); if (w.t !== T1) return null; fold(true); var li = w.d && $('[data-l="' + w.d + '"]'); if (li) flip(li, true); return li || LAY; },
       print: function (k) { k = k && place(k).d || (lists() ? null : T1.k); return k && (care(k) || has(k).length) ? print(k) : Promise.resolve(); },
-      /* for heading: false. A plain "Print" button to put after the report's own heading, in the report's own style. Handoff Lists has none, since each list has its own */
+      /* for heading: false. A plain "Print" button to put after the report's own heading, in the report's own style. List Builder has none, since each list has its own */
       button: function () { if (lists()) return null; var b = document.createElement('button'), k = T1.k; b.type = 'button'; b.className = 'tool-print'; b.dataset.for = k; b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P.print + '</svg>Print'; b.setAttribute('aria-label', 'Print ' + T1.n); b.onclick = function () { print(k); }; b.onpointerdown = b.onfocus = function () { early(k); }; watch(b); return b; }
     };
   }
@@ -283,12 +285,12 @@ window.ReportTools = function (opt) {
 };
 /* the pages of the four sheets and of every trade's list, for the report's Full Report. They come without the blue bar, the lines at the top and the foot, and the page numbers, so the report can put its own around them.
    base: as above. tall: how many points fit on a sheet when 522 points is the full width (699 when left out). heading: false leaves the name out, and top keeps that many points free on the first page for the report's own.
-   Gives back a promise for [{k: 'key-facts', n: 'Key Facts', pages: ['<svg ...>', ...]}, ...] in the report's order, the lists last as list-<trade>, with every finding on them */
+   Gives back a promise for [{k: 'key-facts', n: 'Key Facts', pages: ['<svg ...>', ...]}, ...] in the Toolbox's order: the lists first as list-<trade>, with every finding on them, then the four sheets */
 ReportTools.pages = function (o) {
   o = o || {}; if (o.base) Paper.base = o.base;
   return Paper.load().then(function () {
-    var Q = [['key-facts', 'Key Facts', 'facts'], ['home-care', 'Home Care', 'upkeep'], ['service-life', 'Service Life', 'aging'], ['equipment-manuals', 'Owner’s Manuals', 'equipment']].map(function (t) { return { k: t[0], n: t[1], f: Paper[t[2]] }; })
-      .concat(DATA.l.map(function (t) { return { k: 'list-' + t.k, n: t.n, f: function () { return Paper.list({ title: t.n, who: t.who, f: t.f }); } }; }));
+    var Q = [['key-facts', 'Key Facts', 'facts'], ['home-care', 'Home Care', 'upkeep'], ['equipment-manuals', 'Owner Manuals', 'equipment'], ['service-life', 'Service Life', 'aging']].map(function (t) { return { k: t[0], n: t[1], f: Paper[t[2]] }; });
+    Q = DATA.l.map(function (t) { return { k: 'list-' + t.k, n: t.n, f: function () { return Paper.list({ title: t.n, who: t.who, f: t.f }); } }; }).concat(Q);
     Q.forEach(function (q) { q.d = Paper.bare(o, q.f); });
     return Paper.pics(Q.map(function (q) { return q.d; })).then(function () { return Q.map(function (q) { return { k: q.k, n: q.n, pages: q.d.pages.map(function (p, i) { return Paper.strip(p, i ? 0 : o.top); }) }; }); });
   });

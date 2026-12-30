@@ -56,7 +56,7 @@ svg.i{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-widt
 .go .n{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sand-2);color:var(--brand-dark);font:700 18px/1 var(--sans)}.go>.i{width:32px;height:32px;margin:0 3px;color:var(--brand)}
 .go div{flex:1}.go b{display:block;font:700 19px/1.2 var(--sans)}.go small{display:block;margin-top:2px;font:400 15px/1.3 var(--sans);color:var(--text-2)}.go .ch{width:16px;height:16px;margin:0;stroke-width:2;color:var(--brand)}
 .own{margin-top:14px;border:1.5px solid var(--brand-light);border-radius:14px;background:var(--sand)}.own .go .n{background:var(--brand);color:#fff}.own .go .n .i{width:20px;height:20px;stroke-width:2.4}
-.card+.lbl{margin-top:26px}
+.card+.lbl{margin-top:26px}.mde{margin-top:12px}.lbl+.own{margin-top:0}[data-lv] .side>.lbl:first-child{margin-top:14px}
 
 /* ---------- one list ---------- */
 .dh{margin:0 -12px;padding:6px 16px 18px;background:var(--brand);color:#fff}.dh h1{font:600 29px/1.12 var(--serif);overflow-wrap:break-word}.dh p{margin-top:5px;font-size:16px;line-height:1.35;color:#DDE5EC}
@@ -163,7 +163,7 @@ dialog{border:0;padding:0;color:inherit}html.lock{overflow:hidden}
 .inl .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:16px;align-items:start;margin-top:16px}.inl .gs .sec{margin:0}
 .inl .gd2{columns:3 300px;column-gap:16px;margin-top:16px}.inl .gd2 .sec{break-inside:avoid;margin:0 0 16px}
 .inl .fx>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:7px 14px}
-.inl .sheet{max-width:900px}.inl .own,.inl .card,.inl #made,.inl .lbl{max-width:760px}.inl .nt{max-width:760px}
+.inl .tw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 28px}.inl .tw>div{flex:1 1 400px;min-width:0;max-width:760px}.inl .sheet{max-width:900px}.inl .own,.inl .card,.inl #made,.inl .lbl{max-width:760px}.inl .nt{max-width:760px}
 .inl .go .ch{transform:rotate(90deg);transition:transform .18s}.inl .go[aria-expanded=true] .ch{transform:rotate(-90deg)}
 .inl li.on,.inl .hf.on{background:var(--sand)}.inl .lb{padding:0 10px 16px}.inl .own{overflow:hidden}
 .inl .who{margin:0 3px;font-size:16px;line-height:1.35;color:var(--text-2)}.inl .lb .hint{margin-top:8px}.inl .toast{bottom:36px}

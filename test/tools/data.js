@@ -777,6 +777,88 @@ window.DATA = {
    ]
   }
  ],
+ "g": [
+  {
+   "k": "handyman",
+   "n": "Handyman",
+   "f": [
+    "2.5.1",
+    "1.5.1",
+    "2.7.1",
+    "2.5.2",
+    "2.1.1",
+    "1.4.1",
+    "1.3.2",
+    "1.1.2",
+    "1.1.3",
+    "4.3.3",
+    "2.4.1"
+   ]
+  },
+  {
+   "k": "plumber",
+   "n": "Plumber",
+   "f": [
+    "4.1.1",
+    "2.1.2",
+    "2.1.4",
+    "4.1.2"
+   ]
+  },
+  {
+   "k": "electrician",
+   "n": "Electrician",
+   "f": [
+    "4.2.2",
+    "4.2.1",
+    "2.1.3"
+   ]
+  },
+  {
+   "k": "carpenter",
+   "n": "Carpenter",
+   "f": [
+    "1.2.1",
+    "1.3.1",
+    "1.2.2"
+   ]
+  },
+  {
+   "k": "garage-door-technician",
+   "n": "Garage Door Technician",
+   "f": [
+    "1.6.1"
+   ]
+  },
+  {
+   "k": "dryer-vent-technician",
+   "n": "Dryer Vent Technician",
+   "f": [
+    "2.3.1"
+   ]
+  },
+  {
+   "k": "arborist",
+   "n": "Arborist",
+   "f": [
+    "1.5.2"
+   ]
+  },
+  {
+   "k": "hvac-contractor",
+   "n": "HVAC Contractor",
+   "f": [
+    "4.3.1"
+   ]
+  },
+  {
+   "k": "roofer",
+   "n": "Roofer",
+   "f": [
+    "1.1.1"
+   ]
+  }
+ ],
  "care": {
   "upkeep": [
    [
