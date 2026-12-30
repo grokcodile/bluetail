@@ -46,6 +46,7 @@ svg.i{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-widt
 
 /* ---------- the tool's header: the same blue as the bar, so the two read as one ---------- */
 .band{display:flex;align-items:center;gap:14px;padding:14px 16px 20px;background:var(--brand);color:#fff}.band>.i{box-sizing:content-box;width:27px;height:27px;padding:10px;border-radius:13px;background:rgba(255,255,255,.13)}
+.band{flex-wrap:wrap}.band>div{flex:1}.band .bks{flex:1 0 100%;margin:-8px 0 -8px}.bks{display:flex;align-items:center;justify-content:space-between}.bk{white-space:nowrap}
 .band h1{font:600 31px/1.08 var(--serif)}.band p{margin-top:5px;font-size:16px;line-height:1.3;color:#DDE5EC}
 
 /* ---------- rows that open something ---------- */
@@ -102,7 +103,7 @@ input:focus-visible+.bx{outline:3px solid #2D9CFF;outline-offset:2px}
 .am{position:fixed;z-index:60;padding:6px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--brand-dark);box-shadow:0 10px 34px rgba(20,34,44,.26)}.am button,.fs .am button{display:flex;align-items:center;justify-content:flex-start;gap:13px;width:100%;min-height:50px;padding:0 14px;border-radius:11px;background:none;color:var(--brand-dark);font:600 18px/1.2 var(--sans)}.am button+button{margin-top:2px}.am .i{width:24px;height:24px;color:var(--brand)}.am button:focus,.fs .am button:focus{background:var(--sand-2);outline:0}.am button:focus-visible{outline:2px solid #2D9CFF;outline-offset:-2px}
 @media(hover:hover){.am button:hover,.fs .am button:hover{background:var(--sand-2)}.go:hover,.wmb:hover{background:var(--sand)}.cpn:hover{color:var(--brand)}.mu a:hover .bt{background:var(--brand-dark)}.mu a:hover .ua{text-decoration:underline}.own .go:hover,.tg .wmb:hover{background:var(--sand-2)}.bt:not(:disabled):not(.p):hover,.qk button:not([aria-pressed=true]):hover{background:var(--sand)}.bt.p:not(:disabled):hover{background:var(--brand-dark)}}
 /* on phones the buttons stay at the bottom of the screen even when a list is short */
-@media(max-width:999px){[data-lv=home] .det,[data-lv=det] .side,[data-lv=det] .band{display:none}.side,.det{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh));min-height:calc(100dvh - var(--barh))}.side{min-height:calc(100vh - var(--barh) - var(--bnh,90px));min-height:calc(100dvh - var(--barh) - var(--bnh,90px))}.side .act,.det .act{margin-top:auto}.side>.card:last-child,.side>:nth-last-child(2):not(.lbl),.det>:nth-last-child(2){margin-bottom:22px}}
+@media(max-width:999px){[data-lv=home] .det,[data-lv=det] .side,[data-lv=det] .band{display:none}.first{margin-top:16px}.side,.det{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh));min-height:calc(100dvh - var(--barh))}.side{min-height:calc(100vh - var(--barh) - var(--bnh,90px));min-height:calc(100dvh - var(--barh) - var(--bnh,90px))}[data-lv=sheet] .det{min-height:calc(100vh - var(--barh) - var(--bnh,90px));min-height:calc(100dvh - var(--barh) - var(--bnh,90px))}.det .act{margin-top:auto}.side>.card:last-child,.det>.card:last-child,.det>:nth-last-child(2):not(.lbl){margin-bottom:22px}}
 @media(min-width:620px) and (max-width:999px){.side,.det{max-width:720px;margin:0 auto}.dh{border-radius:0 0 14px 14px}}
 
 /* ---------- Home Care ---------- */
@@ -145,10 +146,11 @@ dialog{border:0;padding:0;color:inherit}html.lock{overflow:hidden}
 .rail .wmb{font-size:18px;min-height:50px}.rail .tg .wmb{min-height:54px}.rail .tg .wmb div p{display:none}.rail .tg{margin-top:18px}
 #tool{padding:24px clamp(22px,2.4vw,44px) 50px}.band{max-width:1400px;margin:0 auto;padding:18px 22px;border-radius:16px}.band h1{font-size:33px}
 .cols{display:grid;grid-template-columns:minmax(300px,37%) minmax(0,1fr);gap:clamp(22px,2.4vw,40px);max-width:1400px;margin:0 auto;align-items:start}
-.side,.det{padding:0}.side{position:sticky;top:calc(var(--barh) + 6px);max-height:calc(100vh - var(--barh) - 10px);overflow:auto;padding-bottom:6px}
+.side,.det{padding:0}.side{position:sticky;top:calc(var(--barh) + 6px);max-height:calc(100vh - var(--barh) - 10px);overflow:auto;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+/* a sheet, and the first screen, stand alone in the middle */
+[data-lv=sheet] .cols,[data-lv=start] .cols{grid-template-columns:minmax(0,1fr)}[data-lv=sheet] .cols,[data-lv=sheet] .band{max-width:1040px}[data-lv=start] .cols,[data-lv=start] .band{max-width:760px}.first{margin-top:16px}.first .go{min-height:78px;padding-left:18px;padding-right:18px}[data-lv=start] .side{position:static;max-height:none}
 .go[aria-current]{background:var(--sand-2)}.go[aria-current] .n{background:var(--brand);color:#fff}
-.side .act{position:static;margin:16px 0 0;padding:12px 14px 14px;border:1px solid var(--line);border-radius:14px}
-.det{display:flex;flex-direction:column}.dh{margin:20px 0 0;padding:0;background:none;color:var(--text)}.dh h1{font-size:30px;color:var(--brand)}.dh p{color:var(--text-2)}.bk{display:none}
+.det{display:flex;flex-direction:column}.dh{margin:20px 0 0;padding:0;background:none;color:var(--text)}.dh h1{font-size:30px;color:var(--brand)}.dh p{color:var(--text-2)}.bks,.bk{display:none}
 .det .act{order:-1;position:sticky;bottom:auto;top:var(--barh);display:flex;align-items:center;justify-content:space-between;gap:20px;margin:14px 0 0;padding:12px 0;border-top:0;border-bottom:1px solid var(--line)}.det .dh{order:-2}
 .det .act .c{flex:1;justify-content:flex-start;gap:16px;margin:0}.det .act .c{white-space:nowrap}.det .act .c i{display:none}.det .act .b{flex:none}.det .act .bt{flex:none;min-height:46px;padding:0 18px}
 .fcs .rw{padding-top:13px;padding-bottom:13px}.bd{padding:2px 22px 20px 50px}.gr .bd{padding-left:46px}.ph button{flex-basis:calc(var(--r)*250px)}
@@ -167,7 +169,6 @@ dialog{border:0;padding:0;color:inherit}html.lock{overflow:hidden}
 
 /* ---------- the way back to the report: on the blue under the bar on phones, in the bar on computers ---------- */
 .wm>.wmb{margin-top:8px}
-.bw .tor{display:none}.bk{white-space:nowrap}.tor{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 4px;color:#fff;font:400 16px/1 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}.tor{white-space:nowrap}.bks{display:flex;align-items:center;justify-content:space-between}
-.band{flex-wrap:wrap;padding-top:6px}.band .bk{flex:1 0 100%;margin-bottom:-8px}.band>div{flex:1}
-@media(min-width:1000px){.band{padding-top:18px}.bw .tor{display:inline-flex;margin-left:auto;font-weight:600;font-size:17px;text-decoration:none}.bw .tor .i{width:15px;height:15px;stroke-width:2.4;transform:rotate(180deg)}.bw .tor:hover{text-decoration:underline}.bks{display:none}.wm>.wmb,.rail>.wmb{margin-top:0}}
-@media(max-width:350px){.dh .bk{font-size:16px}.dh .tor{font-size:15px}}
+.bw .tor{display:none}.tor{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 4px;color:#fff;font:400 16px/1 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}.tor{white-space:nowrap}
+@media(min-width:1000px){.bw .tor{display:inline-flex;margin-left:auto;font-weight:600;font-size:17px;text-decoration:none}.bw .tor .i{width:15px;height:15px;stroke-width:2.4;transform:rotate(180deg)}.bw .tor:hover{text-decoration:underline}.wm>.wmb,.rail>.wmb{margin-top:0}}
+@media(max-width:350px){.bks .bk{font-size:16px}.bks .tor{font-size:15px}}
