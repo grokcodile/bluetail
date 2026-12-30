@@ -84,7 +84,7 @@ input:focus-visible+.bx{outline:3px solid #2D9CFF;outline-offset:2px}
 .pt{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 11px}.pt+.pt{margin-top:13px}.pt .i{width:23px;height:23px;margin-top:1px;color:var(--brand)}.pt h3{font:600 17px/1.35 var(--sans);color:var(--brand-dark)}.pt p{grid-column:2;margin-top:1px}
 .sw{color:var(--text-2);font-size:15px}
 
-@media(max-width:350px){.act .bt{font-size:16px;padding:0 8px}.th{width:50px;height:62px}.rw b{font-size:17px}.rw{gap:8px;padding-right:9px}.barlogo{height:25px}.mbtn{padding:0 12px}.bt{gap:6px;padding:0 6px}}
+@media(max-width:350px){.th{width:50px;height:62px}.rw b{font-size:17px}.rw{gap:8px;padding-right:9px}.barlogo{height:25px}.mbtn{padding:0 12px}.bt{gap:6px;padding:0 6px}}
 
 /* make your own: a name, quick picks, then every trade with its findings under it */
 .fld{margin:16px 2px 0}.fld label{display:block;margin-bottom:6px;font:600 16px/1.3 var(--sans);color:var(--brand-dark)}.fld input{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--brand-light);border-radius:12px;background:#fff;color:var(--text);font:400 17px/1.3 var(--sans);-webkit-appearance:none;appearance:none}.fld input::placeholder{color:#6C7F8D}
@@ -95,15 +95,15 @@ input:focus-visible+.bx{outline:3px solid #2D9CFF;outline-offset:2px}
 .gr .fcs .ck{width:46px}
 
 /* ---------- Send, Save, Print ---------- */
-.act{position:sticky;bottom:0;z-index:5;margin:22px -12px 0;padding:8px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--page)}
-.act .c{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px;margin-bottom:6px;padding:0 2px;font-size:16px;line-height:1.2;color:var(--text-2)}.act .c i{font-style:normal}.act .c b{font-weight:600;color:var(--brand-dark)}
-.act .b{display:flex;gap:8px}.bt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 10px;border:1.5px solid var(--brand);border-radius:99px;background:#fff;color:var(--brand);font:600 17px/1 var(--sans);white-space:nowrap}.bt .i{width:21px;height:21px;stroke-width:1.9}.bt.p{background:var(--brand);color:#fff}.bt:disabled{opacity:.45;cursor:default}
-/* two buttons in a row: Preview, and Print or Share with its small menu */
-.act .bt{padding:0 12px}.act .bt.p{flex:1.45}.bt .dn,.fs .fb .i.dn{width:14px;height:14px;margin-left:2px;stroke-width:2.6;transition:transform .16s}[aria-expanded=true]>.dn{transform:rotate(180deg)}
-.am{position:fixed;z-index:60;padding:6px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--brand-dark);box-shadow:0 10px 34px rgba(20,34,44,.26)}.am button,.fs .am button{display:flex;align-items:center;justify-content:flex-start;gap:13px;width:100%;min-height:50px;padding:0 14px;border-radius:11px;background:none;color:var(--brand-dark);font:600 18px/1.2 var(--sans)}.am button+button{margin-top:2px}.am .i{width:24px;height:24px;color:var(--brand)}.am button:focus,.fs .am button:focus{background:var(--sand-2);outline:0}.am button:focus-visible{outline:2px solid #2D9CFF;outline-offset:-2px}
-@media(hover:hover){.am button:hover,.fs .am button:hover{background:var(--sand-2)}.go:hover,.wmb:hover{background:var(--sand)}.cpn:hover{color:var(--brand)}.mu a:hover .bt{background:var(--brand-dark)}.mu a:hover .ua{text-decoration:underline}.own .go:hover,.tg .wmb:hover{background:var(--sand-2)}.bt:not(:disabled):not(.p):hover,.qk button:not([aria-pressed=true]):hover{background:var(--sand)}.bt.p:not(:disabled):hover{background:var(--brand-dark)}}
+.bt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 10px;border:1.5px solid var(--brand);border-radius:99px;background:#fff;color:var(--brand);font:600 17px/1 var(--sans);white-space:nowrap}.bt .i{width:21px;height:21px;stroke-width:1.9}.bt.p{background:var(--brand);color:#fff}.bt:disabled{opacity:.45;cursor:default}
+/* the small buttons right after a name. They look small, and take a tap a little around them too */
+.hl,.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}.pr{gap:8px}
+.pb{position:relative;top:-3px;height:30px;padding:0 11px;border:1px solid var(--brand-light);border-radius:99px;background:none;color:var(--brand);font:600 13px/28px var(--sans);white-space:nowrap}.pb::after{content:"";position:absolute;inset:-8px -4px}.pb .i{display:inline-block;width:16px;height:16px;margin-right:5px;vertical-align:-3px;stroke-width:1.9}.pb:disabled{opacity:.5;cursor:default}
+.band .pb{border-color:rgba(255,255,255,.5);color:#fff}@media(max-width:999px){.dh .pb{border-color:rgba(255,255,255,.5);color:#fff}}
+.det>.pr{margin:4px 2px 22px}
+@media(hover:hover){.pb:not(:disabled):hover{border-color:var(--brand);background:var(--sand-2)}.band .pb:hover{border-color:#fff;background:rgba(255,255,255,.13)}.go:hover,.wmb:hover{background:var(--sand)}.cpn:hover{color:var(--brand)}.mu a:hover .bt{background:var(--brand-dark)}.mu a:hover .ua{text-decoration:underline}.own .go:hover,.tg .wmb:hover{background:var(--sand-2)}.bt:not(:disabled):not(.p):hover,.qk button:not([aria-pressed=true]):hover{background:var(--sand)}.bt.p:not(:disabled):hover{background:var(--brand-dark)}}
 /* on phones the buttons stay at the bottom of the screen even when a list is short */
-@media(max-width:999px){[data-lv=home] .det,[data-lv=det] .side,[data-lv=det] .band{display:none}.first{margin-top:16px}.side,.det{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh));min-height:calc(100dvh - var(--barh))}.side{min-height:calc(100vh - var(--barh) - var(--bnh,90px));min-height:calc(100dvh - var(--barh) - var(--bnh,90px))}[data-lv=sheet] .det{min-height:calc(100vh - var(--barh) - var(--bnh,90px));min-height:calc(100dvh - var(--barh) - var(--bnh,90px))}.det .act{margin-top:auto}.side>.card:last-child,.det>.card:last-child,.det>:nth-last-child(2):not(.lbl){margin-bottom:22px}}
+@media(max-width:999px){[data-lv=home] .det,[data-lv=det] .side,[data-lv=det] .band{display:none}.first{margin-top:16px}.side,.det{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh));min-height:calc(100dvh - var(--barh))}.side{min-height:calc(100vh - var(--barh) - var(--bnh,90px));min-height:calc(100dvh - var(--barh) - var(--bnh,90px))}[data-lv=sheet] .det{min-height:calc(100vh - var(--barh) - var(--bnh,90px));min-height:calc(100dvh - var(--barh) - var(--bnh,90px))}.side>.card:last-child,.det>.card:last-child,.det>:nth-last-child(2):not(.lbl){margin-bottom:22px}}
 @media(min-width:620px) and (max-width:999px){.side,.det{max-width:720px;margin:0 auto}.dh{border-radius:0 0 14px 14px}}
 
 /* ---------- Home Care ---------- */
@@ -151,13 +151,26 @@ dialog{border:0;padding:0;color:inherit}html.lock{overflow:hidden}
 [data-lv=sheet] .cols,[data-lv=start] .cols{grid-template-columns:minmax(0,1fr)}[data-lv=sheet] .cols,[data-lv=sheet] .band{max-width:1040px}[data-lv=start] .cols,[data-lv=start] .band{max-width:760px}.first{margin-top:16px}.first .go{min-height:78px;padding-left:18px;padding-right:18px}[data-lv=start] .side{position:static;max-height:none}
 .go[aria-current]{background:var(--sand-2)}.go[aria-current] .n{background:var(--brand);color:#fff}
 .det{display:flex;flex-direction:column}.dh{margin:20px 0 0;padding:0;background:none;color:var(--text)}.dh h1{font-size:30px;color:var(--brand)}.dh p{color:var(--text-2)}.bks,.bk{display:none}
-.det .act{order:-1;position:sticky;bottom:auto;top:var(--barh);display:flex;align-items:center;justify-content:space-between;gap:20px;margin:14px 0 0;padding:12px 0;border-top:0;border-bottom:1px solid var(--line)}.det .dh{order:-2}
-.det .act .c{flex:1;justify-content:flex-start;gap:16px;margin:0}.det .act .c{white-space:nowrap}.det .act .c i{display:none}.det .act .b{flex:none}.det .act .bt{flex:none;min-height:46px;padding:0 18px}
 .fcs .rw{padding-top:13px;padding-bottom:13px}.bd{padding:2px 22px 20px 50px}.gr .bd{padding-left:46px}.ph button{flex-basis:calc(var(--r)*250px)}
 .gd2{columns:2;column-gap:16px}.gd2 .sec{break-inside:avoid;margin:0 0 16px}.gd2{margin-top:18px}
 .sec{scroll-margin-top:150px}.toast{bottom:36px}.fs .vw{padding:26px}}
-@media(min-width:1000px) and (max-width:1200px){.det .act .bt{padding:0 14px}.gd2{columns:1}}
+@media(min-width:1000px) and (max-width:1200px){.gd2{columns:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- in the report: one tool in its place on the long page. The report's page gives it its width, and what fits side by side stands side by side ---------- */
+.inl .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding:0 0 4px}.inl .hd>.i{align-self:center;width:30px;height:30px;margin-right:-2px;color:var(--brand)}.inl .hd h2{font:600 30px/1.1 var(--serif);color:var(--brand-dark)}
+.inl .hf{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.inl .hf+div{padding-top:8px}
+.inl .ld{margin:6px 0 0;max-width:760px}
+.inl .hd .pr{flex:none}.inl [data-l]>.lb>.pr:first-child{margin-top:-13px;padding:0 0 14px 54px}.inl .lb>.pr:last-child{margin:4px 2px 0}.inl .hf>.pr{margin-top:-11px;padding:0 12px 12px 64px}.inl .hf>.pr .pb,.inl .lb .pb{top:0}
+/* an opened row: its buttons take the small line's place, right under the name, and the name stays where it was */
+.inl .go[aria-expanded=true]{align-items:flex-start;min-height:0;padding:11px 12px 7px 13px}.inl .go[aria-expanded=true] small{display:none}.inl .go[aria-expanded=true]>.n{margin-top:4px}.inl .go[aria-expanded=true]>.i:not(.ch){margin-top:6px}.inl .go[aria-expanded=true]>.ch{margin-top:15px}.inl .go[aria-expanded=true] b{padding-top:1px}.inl .nb .go[aria-expanded=true]{align-items:center;padding-bottom:11px}.inl .nb .go[aria-expanded=true]>.i.i{margin-top:0}
+.inl .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:16px;align-items:start;margin-top:16px}.inl .gs .sec{margin:0}
+.inl .gd2{columns:3 300px;column-gap:16px;margin-top:16px}.inl .gd2 .sec{break-inside:avoid;margin:0 0 16px}
+.inl .fx>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:7px 14px}
+.inl .sheet{max-width:900px}.inl .own,.inl .card,.inl #made,.inl .lbl{max-width:760px}.inl .nt{max-width:760px}
+.inl .go .ch{transform:rotate(90deg);transition:transform .18s}.inl .go[aria-expanded=true] .ch{transform:rotate(-90deg)}
+.inl li.on,.inl .hf.on{background:var(--sand)}.inl .lb{padding:0 10px 16px}.inl .own{overflow:hidden}
+.inl .who{margin:0 3px;font-size:16px;line-height:1.35;color:var(--text-2)}.inl .lb .hint{margin-top:8px}.inl .toast{bottom:36px}
 
 
 /* ---------- paper: the page drawings, one to a sheet ---------- */

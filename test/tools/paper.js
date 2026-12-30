@@ -17,18 +17,25 @@ var Paper = (function () {
   function wid(t, f, s) { ruler.setFont(FN[f][0], FN[f][1]); ruler.setFontSize(s); return ruler.getTextWidth(t); }
   function wrap(t, f, s, w) { var L = [], l = ''; t.split(/\s+/).forEach(function (q) { while (wid(q, f, s) > w && q.length > 4) { var k = q.length; while (wid(q.slice(0, k), f, s) > w) k--; if (l) { L.push(l); l = ''; } L.push(q.slice(0, k)); q = q.slice(k); } var n = l ? l + ' ' + q : q; if (wid(n, f, s) > w && l) { L.push(l); l = q; } else l = n; }); if (l) L.push(l); return L; }
 
+  /* set while the pages are laid out for the report's own sheets: no blue bar, no line at the top or the foot, no page numbers */
+  var BARE = null;
+  function bare(o, f) { var was = FOOT; BARE = o; FOOT = M + (o.tall || 699); try { return f(); } finally { BARE = null; FOOT = was; } }
+  /* one page as a drawing of just what's on it, 522 points wide */
+  function strip(p, top) { var b = p.reduce(function (a, o) { return Math.max(a, o.y + (o.k === 't' ? o.s * .3 : o.k === 'c' ? o.r : o.h)); }, M) + 1, s = M + (top || 0); return svg([p]).replace('viewBox="0 0 612 792"', 'viewBox="' + M + ' ' + s + ' ' + CW + ' ' + (b - s).toFixed(1) + '"'); }
   /* a document being laid out. y is where the next piece goes */
   function Doc(o) {
     var P = [], y = 0, me = { o: o };
     function put(x) { P[P.length - 1].push(x); return x; }
     function text(t, x, yy, f, s, c, al) { put({ k: 't', t: t, x: x, y: yy, f: f, s: s, c: c || C.text, al: al }); }
-    function page() { P.push([]); y = M; if (P.length > 1) { text(o.title, M, y + 8, 's', 9.5, C.dark); text(R.address, W - M, y + 8, 'r', 9.5, C.soft, 'end'); put({ k: 'r', x: M, y: y + 15, w: CW, h: .7, c: C.line }); y += 30; } }
+    function page() { P.push([]); y = M; if (BARE) { if (P.length === 1) y += BARE.top || 0; return; } if (P.length > 1) { text(o.title, M, y + 8, 's', 9.5, C.dark); text(R.address, W - M, y + 8, 'r', 9.5, C.soft, 'end'); put({ k: 'r', x: M, y: y + 15, w: CW, h: .7, c: C.line }); y += 30; } }
     me.put = put; me.text = text; me.page = page;
     me.room = function (h) { if (y + h > FOOT) page(); return y; };
     me.y = function (v) { if (v !== undefined) y = v; return y; };
     me.par = function (t, x, w, f, s, lh, c) { wrap(t, f, s, w).forEach(function (l) { me.room(lh); text(l, x, y + lh * .76, f, s, c); y += lh; }); };
     me.pages = P;
-    page(); put({ k: 'r', x: M, y: y, w: CW, h: 40, c: C.brand, r: 6 }); put({ k: 'i', src: me_.base + 'lib/logo.png', x: M + 13, y: y + 11.5, w: 137.5, h: 17 }); text('919-909-4826', W - M - 13, y + 17.5, 'r', 9.5, C.white, 'end'); text('www.bluetail.pro', W - M - 13, y + 30, 'r', 9.5, C.white, 'end'); y += 58;
+    page();
+    if (BARE) { if (BARE.heading !== false) { text(o.title, M, y + 15, 'f', 21, C.dark); y += 25; } if (o.who) { wrap(o.who, 'r', 10, CW).forEach(function (l) { text(l, M, y + 7, 'r', 10, C.soft); y += 13; }); } y += o.who || BARE.heading !== false ? 6 : 0; return me; }
+    put({ k: 'r', x: M, y: y, w: CW, h: 40, c: C.brand, r: 6 }); put({ k: 'i', src: me_.base + 'lib/logo.png', x: M + 13, y: y + 11.5, w: 137.5, h: 17 }); text('919-909-4826', W - M - 13, y + 17.5, 'r', 9.5, C.white, 'end'); text('www.bluetail.pro', W - M - 13, y + 30, 'r', 9.5, C.white, 'end'); y += 58;
     wrap(o.title, 'f', 21, CW).forEach(function (l) { text(l, M, y + 14, 'f', 21, C.dark); y += 25; });
     var a = R.address + ', ' + R.city; text(a, M, y + 6, 's', 11, C.dark); text('Inspected ' + R.date, M + wid(a, 's', 11) + 11, y + 6, 'r', 11, C.soft); y += 14;
     if (o.who) wrap(o.who, 'r', 10, CW).forEach(function (l) { text(l, M, y + 7, 'r', 10, C.soft); y += 13; });
@@ -36,7 +43,7 @@ var Paper = (function () {
     y += 12; return me;
   }
   /* the line at the bottom of every page, once it's known how many there are */
-  function foot(d) { d.pages.forEach(function (p, i) { function t(s, x, yy, f, al) { p.push({ k: 't', t: s, x: x, y: yy, f: f, s: 8.5, c: C.soft, al: al }); } p.push({ k: 'r', x: M, y: FOOT + 7, w: CW, h: .7, c: C.line }); t(d.o.foot, M, FOOT + 19, 's'); t(R.notice, M, FOOT + 30, 'r'); t('Page ' + (i + 1) + ' of ' + d.pages.length, W - M, FOOT + 19, 'r', 'end'); }); return d; }
+  function foot(d) { if (BARE) return d; d.pages.forEach(function (p, i) { function t(s, x, yy, f, al) { p.push({ k: 't', t: s, x: x, y: yy, f: f, s: 8.5, c: C.soft, al: al }); } p.push({ k: 'r', x: M, y: FOOT + 7, w: CW, h: .7, c: C.line }); t(d.o.foot, M, FOOT + 19, 's'); t(R.notice, M, FOOT + 30, 'r'); t('Page ' + (i + 1) + ' of ' + d.pages.length, W - M, FOOT + 19, 'r', 'end'); }); return d; }
   function sample(d, x, y) { var w = wid('Sample', 's', 8.5) + 9; d.put({ k: 'r', x: x, y: y, w: w, h: 12.5, st: '#9A5B00', r: 2.5, da: 1 }); d.text('Sample', x + 4.5, y + 9, 's', 8.5, C.smp); }
 
   /* a finding: its number on the list, name and place, then the photos beside the report's three parts. It's kept together on a page */
@@ -73,8 +80,8 @@ var Paper = (function () {
       d.y(y); a.w.forEach(function (w) { var L = wrap(cap(w[1]), w[0] === 'May need replacing' ? 's' : 'r', 10.5, CW - 118), yy = d.y(); d.text(w[0], M, yy + 10, 'r', 10, C.soft); L.forEach(function (l, i) { d.text(l, M + 118, yy + 10 + i * 13.6, w[0] === 'May need replacing' ? 's' : 'r', 10.5); }); d.y(yy + L.length * 13.6 + 3); }); d.y(d.y() + 11); }); return foot(d); }
   function facts() { var d = Doc({ title: 'Key Facts', foot: HF }), cw = (CW - 26) / 2, x = M, top; d.par(K.lead.facts, M, CW, 'r', 10.5, 14); d.y(d.y() + 6); top = d.y(); var y = top, first = 1, end = FOOT, HT = K.facts.map(function (g) { return 38 + g[2].reduce(function (a, r) { return a + wrap(r[1], 's', 10, cw - 114).length * 12.6 + 5; }, 0); }); K.facts.forEach(function (g, gi) { var R2 = g[2].map(function (r) { return wrap(r[1], 's', 10, cw - 114); }), h = 26 + R2.reduce(function (a, l) { return a + l.length * 12.6 + 5; }, 0) + 10; if (y + h > (first ? end : FOOT)) { if (first) { first = 0; x = M + cw + 26; y = top; } else { d.page(); first = 1; x = M; top = y = d.y(); var rest = HT.slice(gi).reduce(function (a, v) { return a + v; }, 0); end = Math.min(FOOT, top + rest / 2 + 60); } }
       d.text(g[0], x, y + 12, 'f', 13.5, C.brand); d.put({ k: 'r', x: x, y: y + 18, w: cw, h: 1, c: C.light }); y += 24; g[2].forEach(function (r, i) { d.text(r[0], x, y + 9.5, 'r', 10, C.soft); R2[i].forEach(function (l, j) { d.text(l, x + 114, y + 9.5 + j * 12.6, 's', 10); }); y += R2[i].length * 12.6 + 5; }); y += 12; }); return foot(d); }
-  function equip() { var d = Doc({ title: 'Equipment Manuals', foot: HF }); K.equip.forEach(function (q) { var y = d.room(170), r = IMG[q.p[0]][1], h = Math.min(132, 150 / r), w = r * h, x = M + 164; d.text(q.n, M, y + 12, 'f', 15, C.brand); d.text(q.sub, M + wid(q.n, 'f', 15) + 9, y + 12, 'r', 10.5, C.soft); y += 22; d.put({ k: 'i', src: IMG[q.p[0]][0], x: M, y: y, w: w, h: h, r: 3 });
-      var yy = y; [['Model', q.model], ['Serial', q.serial]].concat(q.fx).forEach(function (f, i) { d.text(f[0], x, yy + 10, 'r', 10, C.soft); d.text(f[1], x + 78, yy + 10, i < 2 ? 'b' : 'r', i < 2 ? 11 : 10.5, i < 2 ? C.dark : C.text); yy += 15.5; }); yy += 4; d.text(q.direct ? 'Manual' : 'Find the manual', x, yy + 10, 'r', 10, C.soft); wrap(q.link + '. ' + q.note, 'r', 10.5, CW - 242).forEach(function (l) { d.text(l, x + 78, yy + 10, 'r', 10.5); yy += 13.6; }); wrapU(q.url, CW - 242).forEach(function (l) { d.text(l, x + 78, yy + 9.5, 'r', 9, C.brand); d.put({ k: 'u', x: x + 78, y: yy, w: CW - 242, h: 12, url: q.url }); yy += 11.5; }); d.y(Math.max(yy, y + h) + 14); d.put({ k: 'r', x: M, y: d.y() - 6, w: CW, h: .7, c: C.line }); d.y(d.y() + 6); }); d.par(K.lead.note, M, CW, 'r', 9.5, 12.5, C.soft); return foot(d); }
+  function equip() { var d = Doc({ title: 'Owner’s Manuals', foot: HF }); K.equip.forEach(function (q) { var y = d.room(170), r = IMG[q.p[0]][1], h = Math.min(132, 150 / r), w = r * h, x = M + 164; d.text(q.n, M, y + 12, 'f', 15, C.brand); d.text(q.sub, M + wid(q.n, 'f', 15) + 9, y + 12, 'r', 10.5, C.soft); y += 22; d.put({ k: 'i', src: IMG[q.p[0]][0], x: M, y: y, w: w, h: h, r: 3 });
+      var yy = y; [['Model', q.model], ['Serial', q.serial]].concat(q.fx).forEach(function (f, i) { d.text(f[0], x, yy + 10, 'r', 10, C.soft); d.text(f[1], x + 78, yy + 10, i < 2 ? 'b' : 'r', i < 2 ? 11 : 10.5, i < 2 ? C.dark : C.text); yy += 15.5; }); yy += 4; d.text('Manual', x, yy + 10, 'r', 10, C.soft); wrap(q.link + '. ' + q.note, 'r', 10.5, CW - 242).forEach(function (l) { d.text(l, x + 78, yy + 10, 'r', 10.5); yy += 13.6; }); wrapU(q.url, CW - 242).forEach(function (l) { d.text(l, x + 78, yy + 9.5, 'r', 9, C.brand); d.put({ k: 'u', x: x + 78, y: yy, w: CW - 242, h: 12, url: q.url }); yy += 11.5; }); d.y(Math.max(yy, y + h) + 14); d.put({ k: 'r', x: M, y: d.y() - 6, w: CW, h: .7, c: C.line }); d.y(d.y() + 6); }); d.par(K.lead.note, M, CW, 'r', 9.5, 12.5, C.soft); return foot(d); }
   /* a web address breaks after a slash or a dash */
   function wrapU(u, w) { var L = [], l = ''; u.match(/[^\/-]*[\/-]?/g).filter(Boolean).forEach(function (q) { if (l && wid(l + q, 'r', 9) > w) { L.push(l); l = q; } else l += q; }); L.push(l); return L; }
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -100,6 +107,10 @@ var Paper = (function () {
         else if (o.k === 'i') d.addImage(src[o.src], /png$/.test(o.src) ? 'PNG' : 'JPEG', o.x, o.y, o.w, o.h, o.src, 'NONE');
         else if (o.k === 'u') d.link(o.x, o.y, o.w, o.h, { url: o.url }); }); }); });
       return d.output('blob'); }); }
-  function pics(docs) { var s = {}; docs.forEach(function (d) { d.pages.forEach(function (p) { p.forEach(function (o) { if (o.k === 'i') s[o.src] = 1; }); }); }); return Promise.all(Object.keys(s).map(function (u) { return new Promise(function (r) { var i = new Image(); i.onload = i.onerror = r; i.src = u; }); })); }
-  var out = { load: load, list: list, upkeep: upkeep, aging: aging, facts: facts, equipment: equip, svg: function (docs) { return docs.map(function (d) { return svg(d.pages); }).join(''); }, pdf: pdf, pics: pics, scale: scale, count: count }; Object.keys(out).forEach(function (k) { me_[k] = out[k]; }); return me_;
+  var seen = {};
+  function srcs(docs) { var s = {}; docs.forEach(function (d) { d.pages.forEach(function (p) { p.forEach(function (o) { if (o.k === 'i') s[o.src] = 1; }); }); }); return Object.keys(s); }
+  /* fetches the photos the pages show, and keeps them at hand. have() says whether they're all here */
+  function pics(docs) { return Promise.all(srcs(docs).map(function (u) { return seen[u] || new Promise(function (r) { var i = new Image(); i.onload = i.onerror = function () { seen[u] = i; r(); }; i.src = u; }); })); }
+  function have(docs) { return srcs(docs).every(function (u) { return seen[u]; }); }
+  var out = { load: load, list: list, upkeep: upkeep, aging: aging, facts: facts, equipment: equip, svg: function (docs) { return docs.map(function (d) { return svg(d.pages); }).join(''); }, pdf: pdf, pics: pics, have: have, bare: bare, strip: strip, up: function () { return !!ruler; }, scale: scale, count: count }; Object.keys(out).forEach(function (k) { me_[k] = out[k]; }); return me_;
 })();

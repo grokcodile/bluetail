@@ -784,7 +784,7 @@ window.DATA = {
     "Every month",
     [
      [
-      "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 3 L8 18 H15 L13 29 L24 13 H17 Z\"/><\/svg>",
+      "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 6.5H27M7.500 6.500V10a4 4 0 0 0 4 4h9a4 4 0 0 0 4-4V6.500M13 10.200h6\"/><path d=\"M11.500 18.600a6.400 6.400 0 0 0 9 0M8.300 22a11 11 0 0 0 15.400 0\"/><\/svg>",
       "Test the smoke alarms and the carbon monoxide alarm by pressing their test buttons.",
       0
      ],
@@ -871,7 +871,7 @@ window.DATA = {
       1
      ],
      [
-      "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 3 L8 18 H15 L13 29 L24 13 H17 Z\"/><\/svg>",
+      "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 6.5H27M7.500 6.500V10a4 4 0 0 0 4 4h9a4 4 0 0 0 4-4V6.500M13 10.200h6\"/><path d=\"M11.500 18.600a6.400 6.400 0 0 0 9 0M8.300 22a11 11 0 0 0 15.400 0\"/><\/svg>",
       "Check the dates on the smoke alarms, and have any that are 10 years old or older replaced.",
       0
      ],
@@ -1397,13 +1397,13 @@ window.DATA = {
    "upkeep": "Here is a short list of small jobs and things to look at regularly, grouped by when, so you know what to pay attention to as you settle into your home.",
    "aging": "These were working at the time of the inspection but are showing their age, so you can plan and budget for repair or replacement when needed. Replacement timing is a rough estimate from typical life spans; actual life depends on use and upkeep.",
    "facts": "The main facts about the house in one place, handy for insurance quotes and later questions.",
-   "note": "Model numbers for the kitchen appliances were not recorded, so they are not listed. Manufacturers sometimes move their pages; if a link stops working, search the manufacturer's website for the model number."
+   "note": "Manufacturers sometimes move their pages; if a link stops working, search the manufacturer's website for the model number."
   },
   "ic": {
-   "snapshot": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12.5 6.5 H9 a2 2 0 0 0 -2 2 V26 a2 2 0 0 0 2 2 H23 a2 2 0 0 0 2 -2 V8.5 a2 2 0 0 0 -2 -2 H19.5\"/><path d=\"M12.5 4.5 H19.5 V8.5 H12.5 Z\"/><path d=\"M11.5 17 L16 13 L20.5 17 M12.8 16 V20.5 H19.2 V16\"/><path d=\"M11.5 24 H20.5\"/><\/svg>",
+   "snapshot": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"8.3\" cy=\"8.3\" r=\"4.8\"/><path d=\"M11.7 11.7L20.5 20.5M15.3 15.3l2.7-2.7M18.3 18.3l2.5-2.5M7 7h.1\"/><\/svg>",
    "upkeep": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 8 H27 V27 H5 Z M5 13.5 H27 M10.5 5 V10 M21.5 5 V10\"/><path d=\"M11.5 20 L14.8 23.2 L20.8 17\"/><\/svg>",
    "planning": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><ellipse cx=\"16\" cy=\"8\" rx=\"9\" ry=\"3.2\"/><path d=\"M7 8 V13 c0 1.8 4 3.2 9 3.2 s9 -1.4 9 -3.2 V8 M7 13 V18 c0 1.8 4 3.2 9 3.2 s9 -1.4 9 -3.2 V13 M7 18 V23 c0 1.8 4 3.2 9 3.2 s9 -1.4 9 -3.2 V18\"/><\/svg>",
-   "manuals": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16 8.5 C13 6.2 9 5.5 4.5 6 V25 C9 24.5 13 25.2 16 27.5 C19 25.2 23 24.5 27.5 25 V6 C23 5.5 19 6.2 16 8.5 Z M16 8.5 V27.5\"/><\/svg>"
+   "manuals": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M19 17.5V3H7a2 2 0 0 0-2 2v14.2M19 17.5H6.8a1.75 1.75 0 0 0 0 3.5H19v-3.5\"/><circle cx=\"12\" cy=\"10.2\" r=\"2.6\"/><path d=\"M14.40 11.19L15.60 11.69M12.99 12.60L13.49 13.80M11.01 12.60L10.51 13.80M9.60 11.19L8.40 11.69M9.60 9.21L8.40 8.71M11.01 7.80L10.51 6.60M12.99 7.80L13.49 6.60M14.40 9.21L15.60 8.71\"/><\/svg>"
   }
  },
  "img": {
