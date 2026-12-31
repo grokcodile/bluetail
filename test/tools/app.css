@@ -163,7 +163,7 @@ dialog{border:0;padding:0;color:inherit}html.lock{overflow:hidden}
 .inl .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:16px;align-items:start;margin-top:16px}.inl .gs .sec{margin:0}
 .inl .gd2{columns:3 300px;column-gap:16px;margin-top:16px}.inl .gd2 .sec{break-inside:avoid;margin:0 0 16px}
 .inl .fx>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:7px 14px}
-.inl .tw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 28px}.inl .tw>div{flex:1 1 400px;min-width:0;max-width:760px}.inl .sheet{max-width:900px}.inl .own,.inl .card,.inl #made,.inl .lbl{max-width:760px}.inl .nt{max-width:760px}
+.inl .tw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 28px}.inl .tw>div{flex:1 1 400px;min-width:0;max-width:760px}/* the page around may set its own widths for rows and cards: in here Your Lists always fills its column */.inl .tw .own.own{max-width:none}.inl .tw .mde.mde{grid-template-columns:minmax(0,1fr)}.inl .sheet{max-width:900px}.inl .own,.inl .card,.inl #made,.inl .lbl{max-width:760px}.inl .nt{max-width:760px}
 .inl .go .ch{transform:rotate(90deg);transition:transform .18s}.inl .go[aria-expanded=true] .ch{transform:rotate(-90deg)}
 .inl li.on,.inl .hf.on{background:var(--sand)}.inl .lb{padding:0 10px 16px}.inl .own{overflow:hidden}
 .inl .who{margin:0 3px;font-size:16px;line-height:1.35;color:var(--text-2)}.inl .lb .hint{margin-top:8px}.inl .toast{bottom:36px}
