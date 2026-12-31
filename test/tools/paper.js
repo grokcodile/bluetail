@@ -2,7 +2,7 @@
    Each document is laid out as pages of simple pieces (words, boxes, photos). svg() draws them on the screen and for the printer, pdf() puts them in a file. Sizes are in points: a letter page is 612 by 792 */
 var Paper = (function () {
   var W = 612, H = 792, M = 45, CW = W - 2 * M, FOOT = 744, DT = DATA, R = DT.rep, IMG = DT.img;
-  var C = { brand: '#315470', dark: '#19384F', light: '#86A5B8', sand: '#FAF9F7', line: '#DDDAD0', text: '#1D272F', soft: '#526A7C', smp: '#7A4700', white: '#FFFFFF' };
+  var C = { brand: '#315470', dark: '#19384F', light: '#86A5B8', sand: '#FAF9F7', line: '#DDDAD0', text: '#1D272F', soft: '#526A7C', white: '#FFFFFF' };
   var FN = { r: ['sans', 'normal', '400', "'Source Sans 3'"], s: ['semi', 'normal', '600', "'Source Sans 3'"], b: ['sans', 'bold', '700', "'Source Sans 3'"], f: ['serif', 'normal', '600', "'Source Serif 4'"] };
   var FILES = [['sans-400.ttf', 'sans', 'normal'], ['sans-600.ttf', 'semi', 'normal'], ['sans-700.ttf', 'sans', 'bold'], ['serif-600.ttf', 'serif', 'normal']];
   var ready = null, fonts = {}, ruler = null;
@@ -43,8 +43,7 @@ var Paper = (function () {
     y += 12; return me;
   }
   /* the line at the bottom of every page, once it's known how many there are */
-  function foot(d) { if (BARE) return d; d.pages.forEach(function (p, i) { function t(s, x, yy, f, al) { p.push({ k: 't', t: s, x: x, y: yy, f: f, s: 8.5, c: C.soft, al: al }); } p.push({ k: 'r', x: M, y: FOOT + 7, w: CW, h: .7, c: C.line }); t(d.o.foot, M, FOOT + 19, 's'); t(R.notice, M, FOOT + 30, 'r'); t('Page ' + (i + 1) + ' of ' + d.pages.length, W - M, FOOT + 19, 'r', 'end'); }); return d; }
-  function sample(d, x, y) { var w = wid('Sample', 's', 8.5) + 9; d.put({ k: 'r', x: x, y: y, w: w, h: 12.5, st: '#9A5B00', r: 2.5, da: 1 }); d.text('Sample', x + 4.5, y + 9, 's', 8.5, C.smp); }
+  function foot(d) { if (BARE) return d; d.pages.forEach(function (p, i) { function t(s, x, yy, f, al) { p.push({ k: 't', t: s, x: x, y: yy, f: f, s: 8.5, c: C.soft, al: al }); } p.push({ k: 'r', x: M, y: FOOT + 7, w: CW, h: .7, c: C.line }); t(d.o.foot, M, FOOT + 19, 's'); t('Page ' + (i + 1) + ' of ' + d.pages.length, W - M, FOOT + 19, 'r', 'end'); }); return d; }
 
   /* a finding: its number on the list, name and place, then the photos beside the report's three parts. It's kept together on a page */
   var LB = ['What was seen', 'Why it matters', 'What to do'], TYPE = ['', 'Attention', 'Immediate Attention'];
@@ -52,9 +51,9 @@ var Paper = (function () {
     var x = DT.f[n], P = x.p, ph = 116, rs = 0, tx = M + 27, TW, L, h, th, y, top, CR = credit(P);
     P.forEach(function (p) { rs += IMG[p[0]][1]; }); if (P.length) { ph = Math.min(116, (190 - 6 * (P.length - 1)) / rs); if (P.length === 1 && rs > 1) ph = Math.min(116, 176 / rs); }
     var pw = P.length ? rs * ph + 6 * (P.length - 1) : 0; TW = CW - 27 - (pw ? pw + 14 : 0); L = x.b.map(function (t) { return wrap(t, 'r', 10.5, TW); });
-    var TL = wrap(x.h, 'b', 13, CW - 27 - (x.m ? 50 : 0)); th = TL.length * 16; h = th + 17 + L.reduce(function (a, l) { return a + 13 + l.length * 13.6 + 4; }, 0); h = Math.max(h, th + 17 + (pw ? ph + 4 : 0)) + 14 + CR.length * 10;
+    var TL = wrap(x.h, 'b', 13, CW - 27); th = TL.length * 16; h = th + 17 + L.reduce(function (a, l) { return a + 13 + l.length * 13.6 + 4; }, 0); h = Math.max(h, th + 17 + (pw ? ph + 4 : 0)) + 14 + CR.length * 10;
     y = d.room(h + (hd ? 24 : 0)); if (hd) { d.text(hd, M, y + 11, 'f', 14.5, C.brand); y += 24; } top = y; d.put({ k: 'c', x: M + 9.5, y: y + 8, r: 9.5, c: C.brand }); d.text(String(i), M + 9.5, y + 11.7, 'b', 10.5, C.white, 'middle');
-    TL.forEach(function (l, j) { d.text(l, tx, y + 12 + j * 16, 'b', 13, C.dark); }); if (x.m) sample(d, tx + wid(TL[TL.length - 1], 'b', 13) + 7, y + (TL.length - 1) * 16 + 2); y += th;
+    TL.forEach(function (l, j) { d.text(l, tx, y + 12 + j * 16, 'b', 13, C.dark); }); y += th;
     d.text([x.a, x.l].concat(own ? [x.t, TYPE[x.f], x.s ? 'Safety' : ''] : []).filter(Boolean).join('  ·  '), tx, y + 9, 'r', 10, C.soft); y += 17;
     var px = tx; P.forEach(function (p) { var w = IMG[p[0]][1] * ph; d.put({ k: 'i', src: IMG[p[0]][0], x: px, y: y + 1, w: w, h: ph, r: 3 }); px += w + 6; }); var bx = pw ? tx + pw + 14 : tx;
     L.forEach(function (l, j) { d.text(LB[j], bx, y + 9, 's', 9.5, C.brand); y += 13; l.forEach(function (q) { d.text(q, bx, y + 9.5, 'r', 10.5); y += 13.6; }); y += 4; });
@@ -74,7 +73,7 @@ var Paper = (function () {
 
   var HF = 'From the home inspection of ' + R.address + ' on ' + R.date + '.', K = DT.care;
   function head(d, t, r) { d.room(46); var y = d.y() + 3; d.text(t, M, y + 11, 'f', 14, C.brand); if (r) d.text(r, W - M, y + 11, 'r', 10, C.soft, 'end'); d.put({ k: 'r', x: M, y: y + 17, w: CW, h: 1, c: C.light }); d.y(y + 23); }
-  function upkeep() { var d = Doc({ title: 'Home Care', foot: HF }); d.par(K.lead.upkeep, M, CW, 'r', 10.5, 14); d.y(d.y() + 4); K.upkeep.forEach(function (g) { head(d, g[0], g[1]); g[2].forEach(function (j) { var L = wrap(j[1], 'r', 10, CW - 16 - (j[2] ? 44 : 0)), y = d.room(L.length * 12.5 + 2.6); d.put({ k: 'c', x: M + 4, y: y + 6.5, r: 1.7, c: C.brand }); L.forEach(function (l, i) { d.text(l, M + 14, y + 9.5 + i * 12.5, 'r', 10); }); if (j[2]) sample(d, M + 14 + wid(L[L.length - 1], 'r', 10) + 6, y + (L.length - 1) * 12.5); d.y(y + L.length * 12.5 + 2.6); }); d.y(d.y() + 1.5); }); return foot(d); }
+  function upkeep() { var d = Doc({ title: 'Home Care', foot: HF }); d.par(K.lead.upkeep, M, CW, 'r', 10.5, 14); d.y(d.y() + 4); K.upkeep.forEach(function (g) { head(d, g[0], g[1]); g[2].forEach(function (j) { var L = wrap(j[1], 'r', 10, CW - 16), y = d.room(L.length * 12.5 + 2.6); d.put({ k: 'c', x: M + 4, y: y + 6.5, r: 1.7, c: C.brand }); L.forEach(function (l, i) { d.text(l, M + 14, y + 9.5 + i * 12.5, 'r', 10); }); d.y(y + L.length * 12.5 + 2.6); }); d.y(d.y() + 1.5); }); return foot(d); }
   function aging() { var d = Doc({ title: 'Service Life', foot: HF }); d.par(K.lead.aging, M, CW, 'r', 10.5, 14); d.y(d.y() + 8); K.aging.forEach(function (a) { var y = d.room(116); d.text(a.n, M, y + 12, 'f', 14.5, C.brand); if (a.sub) d.text(a.sub, M + wid(a.n, 'f', 14.5) + 9, y + 12, 'r', 10.5, C.soft); y += 26;
       var S = scale(a), u = CW / 100; d.text(S.now, Math.max(M, Math.min(M + S.a * u, W - M - wid(S.now, 's', 9.5))), y + 6, 's', 9.5, C.dark); d.put({ k: 'r', x: M, y: y + 14, w: CW, h: 8, c: C.line, r: 4 }); d.put({ k: 'r', x: M + S.l * u, y: y + 14, w: (S.h - S.l) * u, h: 8, c: C.light }); d.put({ k: 'r', x: M + S.a * u, y: y + 10.5, w: Math.max(4, (S.b - S.a) * u), h: 15, c: C.dark, r: 2 }); d.text('New', M, y + 35, 'r', 9, C.soft); d.text(a.life[0] + ' years', M + S.l * u, y + 35, 'r', 9, C.soft, 'middle'); d.text(a.life[1] + ' years', M + S.h * u, y + 35, 'r', 9, C.soft, 'middle'); y += 44;
       d.y(y); a.w.forEach(function (w) { var L = wrap(cap(w[1]), w[0] === 'May need replacing' ? 's' : 'r', 10.5, CW - 118), yy = d.y(); d.text(w[0], M, yy + 10, 'r', 10, C.soft); L.forEach(function (l, i) { d.text(l, M + 118, yy + 10 + i * 13.6, w[0] === 'May need replacing' ? 's' : 'r', 10.5); }); d.y(yy + L.length * 13.6 + 3); }); d.y(d.y() + 11); }); return foot(d); }
