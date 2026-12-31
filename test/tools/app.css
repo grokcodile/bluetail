@@ -160,6 +160,8 @@ dialog{border:0;padding:0;color:inherit}html.lock{overflow:hidden}
 .inl .hd .pr{flex:none}.inl [data-l]>.lb>.pr:first-child{margin-top:-13px;padding:0 0 14px 54px}.inl .lb>.pr:last-child{margin:4px 2px 0}.inl .hf>.pr{margin-top:-11px;padding:0 12px 12px 64px}.inl .hf>.pr .pb,.inl .lb .pb{top:0}
 /* an opened row: its buttons take the small line's place, right under the name, and the name stays where it was */
 .inl .go[aria-expanded=true]{align-items:flex-start;min-height:0;padding:11px 12px 7px 13px}.inl .go[aria-expanded=true] small{display:none}.inl .go[aria-expanded=true]>.n{margin-top:4px}.inl .go[aria-expanded=true]>.i:not(.ch){margin-top:6px}.inl .go[aria-expanded=true]>.ch{margin-top:15px}.inl .go[aria-expanded=true] b{padding-top:1px}.inl .nb .go[aria-expanded=true]{align-items:center;padding-bottom:11px}.inl .nb .go[aria-expanded=true]>.i.i{margin-top:0}
+/* the buttons stand on the line where the row's button ends, so an open row's name doesn't change its background under the pointer: it would stop halfway down them */
+@media(min-width:1000px){.inl .go[aria-expanded=true]:hover{background:none}}
 .inl .gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:16px;align-items:start;margin-top:16px}.inl .gs .sec{margin:0}
 .inl .gd2{columns:3 300px;column-gap:16px;margin-top:16px}.inl .gd2 .sec{break-inside:avoid;margin:0 0 16px}
 .inl .fx>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:7px 14px}
